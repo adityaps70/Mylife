@@ -55,8 +55,11 @@ LOANS = [
          tips=['Keep the car EMI under about 10–15% of your monthly take-home pay.',
                'Compare the on-road price, not the ex-showroom price, when choosing the loan amount.',
                'Dealer-arranged loans are convenient, but check your bank’s pre-approved rate first.']),
-    dict(slug='personal-loan', name='Personal loan', rate=13, P=500000, n=60, amounts=[100000, 200000, 300000, 500000, 1000000],
-         tenures=[12, 24, 36, 60], extra=2000,
+    dict(slug='personal-loan', name='Personal loan', rate=13, P=500000, n=60,
+         amounts=[50000, 100000, 200000, 300000, 400000, 500000, 600000, 700000, 800000, 1000000, 1200000, 1500000, 2000000, 2500000],
+         tenures=[12, 24, 36, 48, 60, 84], extra=2000, reverse=[5000, 10000, 12500, 15000, 20000, 25000, 30000], flat=10,
+         title='Personal Loan EMI Calculator India | Self Streak',
+         desc='Personal loan EMI calculator for India: EMI tables from ₹50,000 to ₹25 lakh, the loan an EMI can repay, flat vs reducing rate, and prepayment savings.',
          intro='A personal loan is unsecured, so it costs more than a home or car loan. Rates depend heavily on your credit score and income. It is still far cheaper than carrying a credit card balance, which often costs 36% a year or more.',
          tax='There is generally no tax deduction on personal loan interest. An exception: if the money is used to buy, build or renovate a house, the interest may qualify under Section 24(b) under the old regime, with proof of how the money was used.',
          prepay='Personal loans are usually fixed-rate, and many lenders charge a foreclosure fee or allow prepayment only after a lock-in period (often 6 to 12 months). Check your loan agreement for the exact terms.',
@@ -145,13 +148,40 @@ const saved=(E*n-P)-int;oS.textContent=x>0?`${{n-m}} months sooner`:'–';oNote.
                  f'On the loan plus any interest you did not pay during the moratorium. For {lakh(P)} at {rate:g}% with a {mm}-month moratorium and nothing paid, about {inr(si)} of simple interest is added, so the {yrs}-year EMI is about {inr(Ea)} instead of {inr(Eb)}.'),
                 ('Is interest charged during the education loan moratorium?',
                  'Yes. Interest runs from the date each instalment of the loan is paid out, even though no EMI is due. Most banks charge simple interest for this period and add it to the loan when repayment starts. Paying it as it comes keeps your EMI lower.')]
+    extra_html = ''
+    if L.get('reverse'):
+        def principal(E_, r_, n_):
+            r_ = r_ / 1200
+            return E_ * ((1 + r_) ** n_ - 1) / (r_ * (1 + r_) ** n_)
+        rt = [36, 60]
+        rv = ''.join(f'<tr><td>{inr(e)}</td>' + ''.join(f'<td>{inr(round(principal(e, rate, t), -3))}</td>' for t in rt) + '</tr>' for e in L['reverse'])
+        extra_html += f'''<section id="loan-for-emi"><h2>How much personal loan can I get for my EMI?</h2>
+<p>Start from the EMI you can afford, not the loan you want. At {rate:g}% a year, this is the loan amount each monthly EMI repays (rounded to the nearest ₹1,000):</p>
+<div class="tw"><table><thead><tr><th>Monthly EMI</th>{''.join(f'<th>{t//12} yrs</th>' for t in rt)}</tr></thead><tbody>{rv}</tbody></table></div>
+<p>The lender decides the final amount from your income, your existing EMIs and your credit score, so it can offer less than this. To check one figure, enter the loan amount in the calculator above until the EMI matches what you can pay.</p></section>\n'''
+        faq += [(f'What is the EMI for a {lakh(a)} personal loan for {t//12} years?',
+                 f'At {rate:g}% a year, the EMI on {lakh(a)} for {t//12} years is about {inr(emi(a, rate, t))} a month, and the total interest is about {inr(emi(a, rate, t) * t - a)}.')
+                for a, t in [(300000, 60), (600000, 60), (1000000, 60)]]
+    if L.get('flat'):
+        fr, fP, fn = L['flat'], 500000, 36
+        fE = (fP + fP * fr / 100 * fn / 12) / fn
+        lo, hi = 0.01, 60.0
+        for _ in range(100):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if emi(fP, mid, fn) < fE else (lo, mid)
+        eff = (lo + hi) / 2
+        extra_html += f'''<section id="flat-vs-reducing"><h2>Flat rate vs reducing rate on a personal loan</h2>
+<p>A flat rate charges interest on the full loan amount for the whole tenure, even as you repay it. A reducing rate charges interest only on the balance left, which is how this calculator and most bank loans work. The same number means a much more expensive loan when it is a flat rate.</p>
+<p>Example: {lakh(fP)} for {fn//12} years at a {fr:g}% flat rate. Interest is {lakh(fP)} × {fr:g}% × {fn//12} = {inr(fP * fr / 100 * fn / 12)}, so the EMI is {inr(fE)}. The same EMI on a reducing balance works out to about {eff:.1f}% a year. If a lender quotes a flat rate, enter {eff:.1f}% (or your own converted figure) in the calculator above to compare it with bank offers.</p></section>\n'''
+        faq.append(('What is the difference between a flat rate and a reducing rate personal loan?',
+                    f'A flat rate charges interest on the full amount for the whole tenure; a reducing rate charges it only on the balance left. A {fr:g}% flat rate on {lakh(fP)} for {fn//12} years gives an EMI of {inr(fE)}, the same as about {eff:.1f}% on a reducing balance.'))
     inner = f'''<header style="padding-top:20px"><div class="wrap"><div class="kick">EMI calculator</div>
 <h1>{html.escape(name)} EMI calculator</h1><p class="lead">{html.escape(L["intro"])}</p>
 {calc}<p class="short">{html.escape(short)}</p><p class="upd">Example rate of {rate:g}% used for the tables below. Rates change with the RBI repo rate and your credit profile, so enter the rate your lender offers. Updated {UPDATED}.</p></div></header>
 <main class="wrap">
 <section><h2>{html.escape(name)} EMI by amount and tenure</h2><p>Monthly EMI at {rate:g}% a year for common {name.lower()} amounts.</p>
 <div class="tw"><table><thead><tr><th>Loan amount</th>{head}</tr></thead><tbody>{grid}</tbody></table></div></section>
-{mor_html}<section><h2>How much does a 1% rate change cost?</h2><p>For {lakh(P)} over {yrs} years, every 0.5% on the rate changes the EMI and the total interest like this:</p>
+{mor_html}{extra_html}<section><h2>How much does a 1% rate change cost?</h2><p>For {lakh(P)} over {yrs} years, every 0.5% on the rate changes the EMI and the total interest like this:</p>
 <div class="tw"><table><thead><tr><th>Rate</th><th>EMI</th><th>Total interest</th></tr></thead><tbody>{rrows}</tbody></table></div></section>
 <section><h2>Where your EMI goes, year by year</h2><p>In year 1, about {first_int_share}% of what you pay on {lakh(P)} at {rate:g}% goes to interest. The share falls every year as the balance shrinks.</p>
 <div class="tw"><table><thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr></thead><tbody>{arows}</tbody></table></div></section>
