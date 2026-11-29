@@ -7,7 +7,7 @@ credit card bill reminder app,commercial,unknown,unknown,/credit-card-bill-remin
 emi calculator,transactional,unknown,unknown,/emi-calculator,live,not indexed,2026-11-13
 home loan emi calculator,transactional,unknown,unknown,/emi-calculator/home-loan,live,not indexed,2026-11-13
 car loan emi calculator,transactional,unknown,unknown,/emi-calculator/car-loan,live,not indexed,2026-11-13
-personal loan emi calculator,transactional,unknown,unknown,/emi-calculator/personal-loan,live,not indexed,2026-11-13
+personal loan emi calculator,transactional,unknown,unknown,/emi-calculator/personal-loan,live,~46 (page avg 48.7; 46 impr. in 3 months),2026-11-29
 education loan emi calculator,transactional,unknown,unknown,/emi-calculator/education-loan,live,indexed; impressions at 60-80 (GSC 28d to 18 Nov),2026-11-22
 two wheeler loan emi calculator,transactional,unknown,unknown,/emi-calculator/two-wheeler-loan,live,not indexed,2026-11-13
 debt payoff planner,commercial,unknown,unknown,/debt-payoff-planner,live,not indexed,2026-11-13
@@ -79,3 +79,5 @@ net worth calculator in rupees,transactional,unknown,unknown,/net-worth-calculat
 education loan emi calculator with moratorium,transactional,unknown,unknown,/emi-calculator/education-loan,live,new 2026-11-22,2026-11-22
 credit card me due date kya hota hai,informational,unknown,unknown,/hi/blog/credit-card-statement-date-vs-due-date,live (H1 retargeted 2026-11-28),10.7 (3 impr, 28d),2026-11-28
 credit card kitne din me aata hai,informational,unknown,unknown,/hi/blog/credit-card-statement-date-vs-due-date,live (lead + FAQ added 2026-11-28),27.6 (5 impr, 28d),2026-11-28
+6 lakh personal loan emi,transactional,unknown,unknown,/emi-calculator/personal-loan,live,unknown (7 impr. in 3 months),2026-11-29
+personal loan calculator reducing rate,transactional,unknown,unknown,/emi-calculator/personal-loan,live,unknown (2 impr. in 3 months),2026-11-29

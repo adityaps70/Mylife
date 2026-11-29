@@ -109,6 +109,12 @@ Next, one per autopilot run, highest value first:
 - [ ] /blog/habit-tracker-app-vs-excel is still "Crawled – currently not indexed" (2 requests: 16 and 21 Nov). Likely overlap with the "Spreadsheet or app?" section of /habit-tracker-template. Fix the cause: either merge it into /habit-tracker-template (301, after flagging; it gets no traffic) or give it what no other page has (a paper vs Excel vs app comparison with real screenshots from the owner). Decide at the next weekly run.
 - [ ] https://selfstreak.com/12 is a 404 in Search Console (first seen 20 Nov). Not linked from any page in the repo; probably a mistyped external link. Leave it unless it gets impressions.
 - [ ] Re-check /hi/blog/credit-card-statement-date-vs-due-date positions around 2026-12-12 ("credit card me due date kya hota hai", "credit card kitne din me aata hai").
-- [ ] /emi-calculator/personal-loan has the most impressions of any page (237 in 28 days) at position 48.5, with "personal loan emi calculator" at 46 (45 impressions). Next daily item: read the top 5, then add what they lack (e.g. EMI tables by salary or a "how much loan can I get" section), sourced only from bank pages.
+- [x] ~~/emi-calculator/personal-loan~~ Shipped 2026-11-29 (amount tables to ₹25 lakh, loan-for-EMI table, flat vs reducing, 4 FAQs). Was: /emi-calculator/personal-loan has the most impressions of any page (237 in 28 days) at position 48.5, with "personal loan emi calculator" at 46 (45 impressions). Next daily item: read the top 5, then add what they lack (e.g. EMI tables by salary or a "how much loan can I get" section), sourced only from bank pages.
 - [ ] Weekly run due 2026-12-05 (with the bank "billing cycle" re-check).
 - [ ] Owner (unchanged): 1 sign-up in 21–28 Nov on 13 visitors; analytics still missing.
+
+## Added 2026-11-29
+- [ ] Re-check /emi-calculator/personal-loan around 2026-12-13: "personal loan emi calculator" (46 impr. at ~46) and the amount queries ("6 lakh personal loan emi", "3 lakh personal loan emi for 5 years"). If amount queries move to page 1–2, apply the same amount-table + loan-for-EMI pattern to /emi-calculator/home-loan and /emi-calculator/car-loan.
+- [ ] Next daily item: printable PDF of the habit tracker on /habit-tracker-template ("habit tracker printable", "habit tracker pdf").
+- [ ] Weekly run due 2026-12-05 (with the bank "billing cycle" re-check and the /blog/habit-tracker-app-vs-excel decision).
+- [ ] Owner (unchanged): APK download 404; analytics missing; 1 sign-up in 22–29 Nov on 15 visitors.
