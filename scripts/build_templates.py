@@ -14,16 +14,19 @@ CSS = '''<style>.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.grid7{
 def faq_block(faq):
     return '<section><h2>Questions</h2>' + ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq) + '</section>'
 
-def page(path, title, desc, nav, kick, h1, lead, short, file, file_label, body, faq, shots):
+def page(path, title, desc, nav, kick, h1, lead, short, file, file_label, body, faq, shots, pdf=None):
+    # pdf: optional (file, label) for a printable PDF offered next to the spreadsheet
     inner = f'''{CSS}<header style="padding-top:20px"><div class="wrap"><div class="kick">{kick}</div>
 <h1>{html.escape(h1)}</h1><p class="lead">{html.escape(lead)}</p>
-<div class="dl"><a class="btn lime" href="/templates/{file}" download>Download {html.escape(file_label)} (free) ↓</a><a class="btn" href="/app#signup">Or use the app, free for 7 days</a></div>
+<div class="dl"><a class="btn lime" href="/templates/{file}" download>Download {html.escape(file_label)} (free) ↓</a>{f'<a class="btn lime" href="/templates/{pdf[0]}" download>Download {html.escape(pdf[1])} (free) ↓</a>' if pdf else ''}<a class="btn" href="/app#signup">Or use the app, free for 7 days</a></div>
 <p class="short">{short}</p><p class="upd">No signup, no email needed. Works in Excel, Google Sheets and Apple Numbers. Updated {bp.UPDATED}.</p></div></header>
 <main class="wrap">{body}{bp.shots_html(shots, 'The same thing as an app')}{faq_block(faq)}{bp.FINAL}</main>'''
     graph = [{"@type": "WebPage", "@id": B + path + "#page", "url": B + path, "name": h1, "description": desc, "isPartOf": {"@id": B + "/#website"},
               "dateModified": bp.UPDATED, "inLanguage": "en-IN",
               "mainEntity": {"@type": "DigitalDocument", "name": file_label, "url": f"{B}/templates/{file}", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                             "isAccessibleForFree": True, "publisher": {"@id": B + "/#org"}}},
+                             "isAccessibleForFree": True, "publisher": {"@id": B + "/#org"}},
+              **({"hasPart": [{"@type": "DigitalDocument", "name": pdf[1], "url": f"{B}/templates/{pdf[0]}", "encodingFormat": "application/pdf",
+                               "isAccessibleForFree": True, "publisher": {"@id": B + "/#org"}}]} if pdf else {})},
              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     return path, bp.shell(path, title, desc, h1, graph, [('Self Streak', '/'), (nav, path)], inner)
 
@@ -43,6 +46,14 @@ def habit_template():
 <li><b>Counts itself:</b> days done, completion % and your <b>best streak</b> for each habit.</li>
 <li>Short months handled: February stops at 28 or 29, so your % is right.</li>
 <li>No macros, so it opens safely anywhere.</li></ul></section>
+<section id="printable"><h2>Printable habit tracker (PDF)</h2>
+<p>Prefer paper? <a href="/templates/self-streak-habit-tracker-2027-printable.pdf" download>Download the printable habit tracker PDF</a>: 13 A4 landscape pages, one for each month of 2027 plus a blank page you can print for any month. Print the month you need, write up to 12 habits down the side and tick a box each day.</p>
+<ul class="list">
+<li><b>Real 2027 dates:</b> each day has its weekday letter (M, T, W…), weekends are shaded, and the days a month doesn’t have (29–31 February, 31 April) are greyed out, so you never tick a day that doesn’t exist.</li>
+<li><b>Done column and day score row:</b> count ticks across for each habit and down for each day. A low day score shows which days of the week your routine breaks.</li>
+<li><b>Month review line</b> at the bottom: best streak, what helped, what to change next month.</li>
+<li>Prints on A4 or US Letter (choose “Fit to page”). Black-and-white printing works; the shading stays readable in grey.</li></ul>
+<p>Paper works best stuck where you’ll see it, such as a fridge, desk or mirror. It can’t remind you, though, and it can’t count streaks for you. If you keep forgetting to tick it, try the <a href="/habit-tracker">habit tracker app</a>.</p></section>
 <section><h2>What it looks like</h2><p>The first 10 days of a month, with three example habits:</p>
 <div class="grid7"><table><thead><tr><th>Habit</th>{"".join(f"<th>{d}</th>" for d in range(1, days + 1))}<th>Done</th><th>Best streak</th></tr></thead><tbody>{grid}</tbody></table></div></section>
 <section><h2>How to use it</h2><ol class="list">
@@ -64,13 +75,15 @@ def habit_template():
            ('Does it work in Google Sheets?', 'Yes. In Google Sheets choose File, Import, Upload and pick the file. The formulas, colours and month sheets carry over.'),
            ('How does it count my streak?', 'Each row counts the longest run of consecutive ticked days in that month. An empty box ends the run.'),
            ('Can I use real checkboxes in Google Sheets?', 'Yes. Import the file, select the day boxes and choose Insert → Checkbox. Ticked boxes count as done and unticked ones count as missed.'),
-           ('Can I print it?', 'Yes. Each month fits on one landscape page. Tick boxes by hand and copy the totals in later if you want the counts.')]
-    return page('/habit-tracker-template', 'Free Habit Tracker Excel Template 2027 | Self Streak',
-                'Download a free habit tracker for Excel and Google Sheets: 12 months, up to 12 habits, automatic streaks and completion %. No signup needed.',
-                'Habit tracker template', 'Free template', 'Free habit tracker template for Excel and Google Sheets',
-                'A ready-made habit tracking sheet for 2027: one tab per month, tick a box each day, and it works out your completion rate and best streak for you.',
+           ('Is there a printable PDF version?', 'Yes. Download the free printable PDF on this page: one A4 landscape page for each month of 2027 with weekday letters and shaded weekends, plus an undated page for any month. Each page has 12 habit rows, a Done column and a day score row.'),
+           ('Can I print the Excel file instead?', 'Yes. Each month fits on one landscape page. Tick boxes by hand and copy the totals in later if you want the counts.')]
+    return page('/habit-tracker-template', 'Free Habit Tracker Template 2027: Excel & PDF | Self Streak',
+                'Free habit tracker for Excel and Google Sheets with automatic streaks and %, plus a printable PDF for every month of 2027. No signup needed.',
+                'Habit tracker template', 'Free template', 'Free habit tracker template: Excel, Google Sheets and printable PDF',
+                'A ready-made habit tracking sheet for 2027: one tab per month, tick a box each day, and it works out your completion rate and best streak for you. Prefer paper? There’s a printable PDF too.',
                 '<b>Download the free habit tracker spreadsheet</b> above: 12 monthly tabs, room for 12 habits, and formulas that count days done, % and your best streak. It opens in Excel, Google Sheets and Numbers. If you’d rather get a reminder at the right time and tick habits in one tap, the Self Streak app does the same job on your phone.',
-                'self-streak-habit-tracker-2027.xlsx', 'habit tracker for Excel', body, faq, 'habit-tracker')
+                'self-streak-habit-tracker-2027.xlsx', 'habit tracker for Excel', body, faq, 'habit-tracker',
+                pdf=('self-streak-habit-tracker-2027-printable.pdf', 'printable PDF'))
 
 def budget_template():
     body = '''<section><h2>What’s in the free budget sheet</h2><ul class="list">
@@ -244,7 +257,7 @@ def debt_template():
                 '<b>Download the free debt payoff spreadsheet</b> above: enter each debt’s balance, rate and minimum, plus what you can pay towards debts each month. It works out the snowball and avalanche plans month by month, the month each debt is cleared, your debt-free date and total interest, and how much paying extra saves over minimums only. It opens in Excel, Google Sheets and Numbers.',
                 'self-streak-debt-payoff-planner.xlsx', 'debt payoff spreadsheet for Excel', body, faq, 'debt-payoff-planner')
 
-LINKS = {'habit-tracker': ('/habit-tracker-template', 'Free habit tracker template (Excel & Google Sheets)', 'Download a 12-month habit tracking sheet with automatic streaks.'),
+LINKS = {'habit-tracker': ('/habit-tracker-template', 'Free habit tracker template (Excel, Google Sheets & printable PDF)', 'Download a 12-month habit tracking sheet with automatic streaks, or print a page for each month.'),
          'emi-calculator': ('/emi-tracker-template', 'Free EMI tracker Excel sheet for all your loans', 'Outstanding balance today, interest paid and your debt-free month.'),
          'debt-payoff-planner': ('/emi-tracker-template', 'Free EMI tracker Excel sheet', 'Every loan in one sheet, with a prepayment column to test what-ifs.'),
          'debt-payoff-planner ': ('/debt-snowball-spreadsheet', 'Free debt snowball and avalanche spreadsheet', 'Both plans side by side: debt-free month and interest for each.'),
@@ -256,7 +269,7 @@ def link_from_tools():
         bp.GUIDES_FOR.setdefault(slug.strip(), []).insert(0, link)
 
 def llms_lines():
-    return ['', '## Free templates', f'- [Habit tracker template for Excel and Google Sheets]({B}/habit-tracker-template): 12 months, up to 12 habits, automatic streaks and completion %.',
+    return ['', '## Free templates', f'- [Habit tracker template for Excel, Google Sheets and printable PDF]({B}/habit-tracker-template): 12 months, up to 12 habits, automatic streaks and completion %; a printable A4 page for each month of 2027.',
             f'- [Monthly budget Excel sheet for India]({B}/budget-template-india): rupee categories, an expenses log and a 50/30/20 check.',
             f'- [EMI tracker Excel sheet]({B}/emi-tracker-template): every loan in one sheet, outstanding balance today, interest paid, debt-free month and a prepayment schedule.',
             f'- [Credit card tracker Excel sheet]({B}/credit-card-tracker-template): every card in one sheet, statement and due dates, this bill and next bill, interest-free days if you buy today, and limit used.',

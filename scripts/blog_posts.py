@@ -405,7 +405,8 @@ dict(slug='habit-tracker-app-vs-excel', nav='Habit app vs Excel vs paper', kicke
 <p>A printed grid or a bullet-journal page: one row per habit, one box per day.</p>
 <ul class="list"><li><b>Good at:</b> it’s always visible on your desk, ticking a box with a pen feels satisfying, and there’s no screen involved.</li>
 <li><b>Weak at:</b> no reminders, no totals or streaks unless you count them yourself, and it stays at home when you travel.</li>
-<li><b>Best for:</b> two or three daily habits, done at home, by someone who already journals.</li></ul></section>
+<li><b>Best for:</b> two or three daily habits, done at home, by someone who already journals.</li></ul>
+<p>To try paper without drawing the grid yourself, print our <a href="/habit-tracker-template#printable">free printable habit tracker PDF</a>: one A4 page for each month of 2027, with weekday letters and shaded weekends.</p></section>
 <section><h2 id="excel">Excel or Google Sheets template</h2>
 <p>A spreadsheet with a tab per month and a cell per day. A good template counts your days done, completion rate and best streak with formulas. You can download <a href="/habit-tracker-template">our free habit tracker template</a> to try it.</p>
 <ul class="list"><li><b>Good at:</b> free, completely flexible, your data stays in a file you own, and it’s great for a weekly review on a laptop.</li>
