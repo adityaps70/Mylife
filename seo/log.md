@@ -149,3 +149,13 @@
 - No product facts changed in commits since the last run (only SEO commits).
 - Search Console (authuser=0, property https://selfstreak.com/): the personal loan page is indexed; recrawl requested ("added to a priority crawl queue"). Bing not checked (no sign-in).
 - `npm run report` (22–29 Nov): 19 views, 15 visitors, 1 sign-up, 0 paid; Google 2 views. Saved in reports/traffic-2026-11-29.md.
+
+## 2026-11-30 (daily autopilot, deployed)
+- Shipped and deployed: a printable habit tracker PDF, https://selfstreak.com/templates/self-streak-habit-tracker-2027-printable.pdf (13 A4 landscape pages: each month of 2027 with weekday letters, shaded weekends and the days a month doesn't have greyed out, plus an undated page; 12 habit rows, a Done column, a day score row and a month review line). It's offered on https://selfstreak.com/habit-tracker-template in a second download button and a new "Printable habit tracker (PDF)" section (#printable). New title "Free Habit Tracker Template 2027: Excel & PDF | Self Streak", new H1 and description, a new FAQ, and the PDF added to the JSON-LD (DigitalDocument hasPart). Generator: `scripts/make-printable.py` (reportlab 4.2.5; 4.3+ needs Python 3.10).
+- Links: the paper section of /blog/habit-tracker-app-vs-excel now links to /habit-tracker-template#printable. The shared template anchor (on /habit-tracker and other pages) and llms.txt now say "Excel, Google Sheets & printable PDF". Share image re-rendered.
+- Top results read first ("free printable habit tracker pdf 2027"): mostly spammy mirror pages (certtest.bart.gov) and one paid 2027 planner (Hotmart). No free result has real 2027 dates.
+- Local checks: 3 changed pages 200 on wrangler dev, titles ≤60, canonicals correct, JSON-LD parses; the PDF is served as application/pdf; nothing under src/, schema.sql or wrangler.jsonc changed. Deployed; IndexNow 200 for 4 URLs; live title and PDF (200) confirmed.
+- Health check (before deploy): all 48 live sitemap URLs 200 (slowest 1.35 s, /contact), canonicals correct, no noindex, no duplicate titles; http:// and www. 301. Still broken: /download/SelfStreak.apk 404 (owner).
+- No product facts changed in commits since the last run (only SEO commits).
+- Search Console (authuser=0, property https://selfstreak.com/): **/habit-tracker-template is "Crawled – currently not indexed"** (last crawl 27 Nov). It has had 0 impressions in 90 days. Indexing requested after today's change ("added to a priority crawl queue"). 90 days: 5 clicks, 1.56k impressions, position 37.6. Bing not checked (no sign-in).
+- `npm run report` (23–30 Nov): 18 views, 14 visitors, 1 sign-up, 0 paid; /budget-template-india got 5 views. Saved in reports/traffic-2026-11-30.md.

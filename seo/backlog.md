@@ -118,3 +118,10 @@ Next, one per autopilot run, highest value first:
 - [ ] Next daily item: printable PDF of the habit tracker on /habit-tracker-template ("habit tracker printable", "habit tracker pdf").
 - [ ] Weekly run due 2026-12-05 (with the bank "billing cycle" re-check and the /blog/habit-tracker-app-vs-excel decision).
 - [ ] Owner (unchanged): APK download 404; analytics missing; 1 sign-up in 22–29 Nov on 15 visitors.
+
+## Added 2026-11-30
+- [x] ~~Printable PDF of the habit tracker~~ Shipped 2026-11-30 on /habit-tracker-template.
+- [ ] **/habit-tracker-template and /blog/habit-tracker-app-vs-excel are both "Crawled – currently not indexed"**, and they overlap (both compare a spreadsheet with an app). Weekly run 2026-12-05: re-inspect /habit-tracker-template (indexing requested 30 Nov). If it's still not indexed, merge the blog post into it (301 after flagging; the post gets no traffic) so one page owns "habit tracker excel / printable / app vs excel".
+- [ ] Next daily item: /emi-calculator/two-wheeler-loan (92 impressions in 90 days, 0 clicks). Pull its queries and apply the personal-loan amount-table pattern if amount queries show up; otherwise the Notion habit tracker guide or the 30-day challenge tracker.
+- [ ] Weekly run due 2026-12-05 (bank "billing cycle" re-check, the habit template/blog merge decision above).
+- [ ] Owner (unchanged): APK download 404; analytics missing; 1 sign-up in 23–30 Nov on 14 visitors.
