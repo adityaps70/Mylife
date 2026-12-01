@@ -17,6 +17,9 @@ def inr(n):
 def lakh(n):
     return f'₹{n/1e5:g} lakh' if n < 1e7 else f'₹{n/1e7:g} crore'
 
+def money(n):
+    return lakh(n) if n >= 100000 else inr(n)
+
 def emi(P, rate, n):
     r = rate / 1200
     return P * r * (1 + r) ** n / ((1 + r) ** n - 1) if r else P / n
@@ -76,8 +79,16 @@ LOANS = [
          tips=['Ask whether interest during the moratorium is simple or compounded.',
                'Government schemes and some banks offer interest concessions for girl students or for paying interest during the course.',
                'Start small prepayments from your first salary; the 80E benefit applies only to interest actually paid.']),
-    dict(slug='two-wheeler-loan', name='Two-wheeler loan', rate=12, P=100000, n=36, amounts=[60000, 80000, 100000, 150000, 200000],
-         tenures=[12, 24, 36, 48], extra=500,
+    dict(slug='two-wheeler-loan', name='Two-wheeler loan', rate=12, P=100000, n=36,
+         amounts=[40000, 50000, 60000, 70000, 80000, 100000, 125000, 150000, 200000, 250000, 300000],
+         tenures=[12, 24, 36, 48], extra=500, reverse=[2000, 2500, 3000, 4000, 5000, 7500, 10000], reverse_t=[24, 36],
+         reverse_h='How much bike or scooty loan can I get for my EMI?',
+         flat=7, flat_P=100000, flat_n=36, flat_h='Flat rate vs reducing rate on a bike or scooty loan',
+         onroad=dict(prices=[80000, 100000, 120000, 150000, 200000, 300000], downs=[10, 25], n=36),
+         faq_amounts=[(80000, 36), (150000, 36), (200000, 36)], faq_word='two-wheeler',
+         h1='Two-wheeler loan EMI calculator for bikes and scooties',
+         title='Two Wheeler Loan EMI Calculator: Bike & Scooty | Self Streak',
+         desc='Two-wheeler loan EMI calculator for bikes and scooties in India: EMI by on-road price and down payment, ₹40,000 to ₹3 lakh tables, flat vs reducing rate.',
          intro='A two-wheeler loan is small and short, usually 1 to 4 years. Because the amounts are small, the processing fee and any “low EMI” offers can matter as much as the interest rate.',
          tax='There is no tax deduction for a two-wheeler used personally. If it is used for business, interest may be claimed as a business expense.',
          prepay='Two-wheeler loans are usually fixed-rate, and some lenders charge a foreclosure fee. On a short loan the interest saved by prepaying is modest, so check that the fee does not cancel it out.',
@@ -94,7 +105,7 @@ def loan_page(L):
     path = f"/emi-calculator/{L['slug']}"
     name = L['name']
     head = ''.join(f'<th>{t//12} yrs</th>' if t % 12 == 0 else f'<th>{t} mo</th>' for t in L['tenures'])
-    grid = ''.join(f'<tr><td>{lakh(a)}</td>' + ''.join(f'<td>{inr(emi(a, rate, t))}</td>' for t in L['tenures']) + '</tr>' for a in L['amounts'])
+    grid = ''.join(f'<tr><td>{money(a)}</td>' + ''.join(f'<td>{inr(emi(a, rate, t))}</td>' for t in L['tenures']) + '</tr>' for a in L['amounts'])
     rates = [rate - 1, rate - 0.5, rate, rate + 0.5, rate + 1]
     rrows = ''.join(f'<tr><td>{r:g}%</td><td>{inr(emi(P, r, n))}</td><td>{inr(emi(P, r, n) * n - P)}</td></tr>' for r in rates)
     yr = yearly(P, rate, n)
@@ -149,34 +160,47 @@ const saved=(E*n-P)-int;oS.textContent=x>0?`${{n-m}} months sooner`:'–';oNote.
                 ('Is interest charged during the education loan moratorium?',
                  'Yes. Interest runs from the date each instalment of the loan is paid out, even though no EMI is due. Most banks charge simple interest for this period and add it to the loan when repayment starts. Paying it as it comes keeps your EMI lower.')]
     extra_html = ''
+    if L.get('onroad'):
+        o = L['onroad']; on = o['n']
+        hd = ''.join(f'<th>{d}% down: loan</th><th>EMI</th>' for d in o['downs'])
+        rows = ''.join(f'<tr><td>{inr(pr)}</td>' + ''.join(f'<td>{inr(pr * (100 - d) / 100)}</td><td>{inr(emi(pr * (100 - d) / 100, rate, on))}</td>' for d in o['downs']) + '</tr>' for pr in o['prices'])
+        p0, d0 = o['prices'][0], o['downs'][0]
+        l0 = p0 * (100 - d0) / 100
+        extra_html += f'''<section id="on-road-price"><h2>Bike and scooty EMI by on-road price</h2>
+<p>Lenders finance the on-road price (ex-showroom price plus registration and insurance), minus your down payment. This table starts from the on-road price, so you can read your EMI straight from the price list. At {rate:g}% a year for {on//12} years:</p>
+<div class="tw"><table><thead><tr><th>On-road price</th>{hd}</tr></thead><tbody>{rows}</tbody></table></div>
+<p>Example: a scooty with an on-road price of {inr(p0)} and a {d0}% down payment needs a loan of {inr(l0)}, which is an EMI of about {inr(emi(l0, rate, on))} for {on//12} years. A bigger down payment cuts both the EMI and the total interest. Enter your own loan amount and the rate your lender quotes in the calculator above.</p></section>\n'''
+        faq.append((f'What is the EMI on a scooty with an on-road price of {inr(p0)}?',
+                    f'With a {d0}% down payment the loan is {inr(l0)}. At {rate:g}% a year for {on//12} years the EMI is about {inr(emi(l0, rate, on))} a month. With {o["downs"][1]}% down it is about {inr(emi(p0 * (100 - o["downs"][1]) / 100, rate, on))}.'))
     if L.get('reverse'):
         def principal(E_, r_, n_):
             r_ = r_ / 1200
             return E_ * ((1 + r_) ** n_ - 1) / (r_ * (1 + r_) ** n_)
-        rt = [36, 60]
+        rt = L.get('reverse_t', [36, 60])
         rv = ''.join(f'<tr><td>{inr(e)}</td>' + ''.join(f'<td>{inr(round(principal(e, rate, t), -3))}</td>' for t in rt) + '</tr>' for e in L['reverse'])
-        extra_html += f'''<section id="loan-for-emi"><h2>How much personal loan can I get for my EMI?</h2>
+        extra_html += f'''<section id="loan-for-emi"><h2>{L.get('reverse_h', 'How much personal loan can I get for my EMI?')}</h2>
 <p>Start from the EMI you can afford, not the loan you want. At {rate:g}% a year, this is the loan amount each monthly EMI repays (rounded to the nearest ₹1,000):</p>
 <div class="tw"><table><thead><tr><th>Monthly EMI</th>{''.join(f'<th>{t//12} yrs</th>' for t in rt)}</tr></thead><tbody>{rv}</tbody></table></div>
 <p>The lender decides the final amount from your income, your existing EMIs and your credit score, so it can offer less than this. To check one figure, enter the loan amount in the calculator above until the EMI matches what you can pay.</p></section>\n'''
-        faq += [(f'What is the EMI for a {lakh(a)} personal loan for {t//12} years?',
-                 f'At {rate:g}% a year, the EMI on {lakh(a)} for {t//12} years is about {inr(emi(a, rate, t))} a month, and the total interest is about {inr(emi(a, rate, t) * t - a)}.')
-                for a, t in [(300000, 60), (600000, 60), (1000000, 60)]]
+        fw = L.get('faq_word', 'personal')
+        faq += [(f'What is the EMI for a {money(a)} {fw} loan for {t//12} years?',
+                 f'At {rate:g}% a year, the EMI on {money(a)} for {t//12} years is about {inr(emi(a, rate, t))} a month, and the total interest is about {inr(emi(a, rate, t) * t - a)}.')
+                for a, t in L.get('faq_amounts', [(300000, 60), (600000, 60), (1000000, 60)])]
     if L.get('flat'):
-        fr, fP, fn = L['flat'], 500000, 36
+        fr, fP, fn = L['flat'], L.get('flat_P', 500000), L.get('flat_n', 36)
         fE = (fP + fP * fr / 100 * fn / 12) / fn
         lo, hi = 0.01, 60.0
         for _ in range(100):
             mid = (lo + hi) / 2
             lo, hi = (mid, hi) if emi(fP, mid, fn) < fE else (lo, mid)
         eff = (lo + hi) / 2
-        extra_html += f'''<section id="flat-vs-reducing"><h2>Flat rate vs reducing rate on a personal loan</h2>
+        extra_html += f'''<section id="flat-vs-reducing"><h2>{L.get('flat_h', 'Flat rate vs reducing rate on a personal loan')}</h2>
 <p>A flat rate charges interest on the full loan amount for the whole tenure, even as you repay it. A reducing rate charges interest only on the balance left, which is how this calculator and most bank loans work. The same number means a much more expensive loan when it is a flat rate.</p>
-<p>Example: {lakh(fP)} for {fn//12} years at a {fr:g}% flat rate. Interest is {lakh(fP)} × {fr:g}% × {fn//12} = {inr(fP * fr / 100 * fn / 12)}, so the EMI is {inr(fE)}. The same EMI on a reducing balance works out to about {eff:.1f}% a year. If a lender quotes a flat rate, enter {eff:.1f}% (or your own converted figure) in the calculator above to compare it with bank offers.</p></section>\n'''
-        faq.append(('What is the difference between a flat rate and a reducing rate personal loan?',
-                    f'A flat rate charges interest on the full amount for the whole tenure; a reducing rate charges it only on the balance left. A {fr:g}% flat rate on {lakh(fP)} for {fn//12} years gives an EMI of {inr(fE)}, the same as about {eff:.1f}% on a reducing balance.'))
+<p>Example: {money(fP)} for {fn//12} years at a {fr:g}% flat rate. Interest is {money(fP)} × {fr:g}% × {fn//12} = {inr(fP * fr / 100 * fn / 12)}, so the EMI is {inr(fE)}. The same EMI on a reducing balance works out to about {eff:.1f}% a year. If a lender quotes a flat rate, enter {eff:.1f}% (or your own converted figure) in the calculator above to compare it with bank offers.</p></section>\n'''
+        faq.append((f'What is the difference between a flat rate and a reducing rate {L.get("faq_word", "personal")} loan?',
+                    f'A flat rate charges interest on the full amount for the whole tenure; a reducing rate charges it only on the balance left. A {fr:g}% flat rate on {money(fP)} for {fn//12} years gives an EMI of {inr(fE)}, the same as about {eff:.1f}% on a reducing balance.'))
     inner = f'''<header style="padding-top:20px"><div class="wrap"><div class="kick">EMI calculator</div>
-<h1>{html.escape(name)} EMI calculator</h1><p class="lead">{html.escape(L["intro"])}</p>
+<h1>{html.escape(L.get('h1') or name + ' EMI calculator')}</h1><p class="lead">{html.escape(L["intro"])}</p>
 {calc}<p class="short">{html.escape(short)}</p><p class="upd">Example rate of {rate:g}% used for the tables below. Rates change with the RBI repo rate and your credit profile, so enter the rate your lender offers. Updated {UPDATED}.</p></div></header>
 <main class="wrap">
 <section><h2>{html.escape(name)} EMI by amount and tenure</h2><p>Monthly EMI at {rate:g}% a year for common {name.lower()} amounts.</p>
