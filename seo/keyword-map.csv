@@ -9,7 +9,7 @@ home loan emi calculator,transactional,unknown,unknown,/emi-calculator/home-loan
 car loan emi calculator,transactional,unknown,unknown,/emi-calculator/car-loan,live,not indexed,2026-11-13
 personal loan emi calculator,transactional,unknown,unknown,/emi-calculator/personal-loan,live,~46 (page avg 48.7; 46 impr. in 3 months),2026-11-29
 education loan emi calculator,transactional,unknown,unknown,/emi-calculator/education-loan,live,indexed; impressions at 60-80 (GSC 28d to 18 Nov),2026-11-22
-two wheeler loan emi calculator,transactional,unknown,unknown,/emi-calculator/two-wheeler-loan,live,not indexed,2026-11-13
+two wheeler loan emi calculator,transactional,unknown,unknown,/emi-calculator/two-wheeler-loan,live,~40 (page avg 40.2; 19 impr. 3 mo),2026-12-01
 debt payoff planner,commercial,unknown,unknown,/debt-payoff-planner,live,not indexed,2026-11-13
 debt avalanche vs snowball,informational,unknown,unknown,/blog/debt-avalanche-vs-snowball,live,not indexed,2026-11-13
 calorie and protein tracker indian food,commercial,unknown,unknown,/calorie-protein-tracker,live,not indexed,2026-11-13
@@ -84,3 +84,5 @@ personal loan calculator reducing rate,transactional,unknown,unknown,/emi-calcul
 habit tracker printable,transactional,unknown,unknown,/habit-tracker-template,live,not indexed,2026-11-30
 habit tracker pdf,transactional,unknown,unknown,/habit-tracker-template,live,not indexed,2026-11-30
 printable habit tracker 2027,transactional,unknown,unknown,/habit-tracker-template,live,not indexed,2026-11-30
+scooty loan emi calculator,transactional,unknown,unknown,/emi-calculator/two-wheeler-loan,live,ranking (3 impr. 3 mo),2026-12-01
+bike loan emi calculator,transactional,unknown,unknown,/emi-calculator/two-wheeler-loan,live,ranking (1-2 impr. 3 mo),2026-12-01

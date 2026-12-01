@@ -125,3 +125,10 @@ Next, one per autopilot run, highest value first:
 - [ ] Next daily item: /emi-calculator/two-wheeler-loan (92 impressions in 90 days, 0 clicks). Pull its queries and apply the personal-loan amount-table pattern if amount queries show up; otherwise the Notion habit tracker guide or the 30-day challenge tracker.
 - [ ] Weekly run due 2026-12-05 (bank "billing cycle" re-check, the habit template/blog merge decision above).
 - [ ] Owner (unchanged): APK download 404; analytics missing; 1 sign-up in 23–30 Nov on 14 visitors.
+
+## Added 2026-12-01
+- [x] ~~/emi-calculator/two-wheeler-loan~~ Shipped 2026-12-01 (bike/scooty title and H1, on-road price table, loan-for-EMI, flat vs reducing, 4 FAQs). Re-check around 2026-12-15: "two wheeler loan emi calculator" (19 impr.) and the scooty/scooter queries (position 40.2 overall).
+- [ ] Small fix for all 5 loan pages: table headers read "1 yrs"; change to "1 yr" on a day the loan pages change anyway.
+- [ ] Next daily item: Notion habit tracker guide or the 30-day challenge tracker template (both in the 15 Nov list); or pull /emi-calculator/car-loan and /emi-calculator/home-loan queries and apply the amount-table pattern if amount queries show up.
+- [ ] Weekly run due 2026-12-05 (bank "billing cycle" re-check, /habit-tracker-template and /blog/habit-tracker-app-vs-excel merge decision).
+- [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 24 Nov–1 Dec on 13 visitors.
