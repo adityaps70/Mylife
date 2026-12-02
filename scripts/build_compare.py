@@ -305,12 +305,19 @@ dict(slug='hdfc-bank', name='HDFC Bank', free='20 to 50 days, depending on the c
          'The due date on the statement is the date by which the money must reach the card account. 3 grace days are given before the account is reported as past due and a late fee is charged, but days past due and late fees are counted from the printed due date.',
          'You can change your billing cycle at least once by raising a service request. If you never choose one, a default cycle is set from your account opening date.'],
   sources=[('HDFC Bank credit card MITC (version 1.64, updated 6 Nov 2025)', 'https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Manage%20Your%20Credit%20Cards%20PDFs/MITC%201.64.pdf')]),
-dict(slug='sbi-card', name='SBI Card', free='20 to 50 days',
+dict(slug='sbi-card', name='SBI Card', title_name='SBI Credit Card', h1_name='SBI credit card', free='20 to 50 days', as_of='2 December 2026', due_after=20,
   facts=['The interest-free period on purchases ranges from 20 to 50 days, subject to the merchant submitting the transaction on time. It does not apply if the previous month’s balance was not cleared in full, or if you withdrew cash from an ATM.',
-         'In SBI Card’s worked example, the payment is due 20 days after the statement date, and you can pay anything from the minimum amount due to the full amount.',
-         'Your own statement shows your exact statement and due dates; check it rather than counting days yourself.',
-         'Like every card issuer, SBI Card must let you change the billing cycle at least once under RBI rules. Ask through its app, website or helpline.'],
-  sources=[('SBI Card Most Important Terms & Conditions (English MITC)', 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/english-mitc.pdf')]),
+         'The payment due date is 20 days after the statement date in every worked example in SBI Card’s MITC: a statement on the 2nd is due on the 22nd, and a statement on 15 July is due on 5 August. You can pay anything from the minimum amount due to the full amount.',
+         'If the full statement balance is paid by the due date, and nothing was carried over from the previous statement and there is no cash balance, no finance charges are levied.',
+         'A late payment charge applies if the minimum amount due is not paid by the payment due date. SBI Card’s MITC does not mention any grace days after the due date.',
+         'To change your billing cycle, SBI Card’s FAQ says to write to it at sbicard.com/email or call its helpline.'],
+  how=['Log in to sbicard.com or the SBI Card mobile app.', 'Open the Dashboard and choose your credit card.', 'The card summary shows the Last Billed Date (your statement date) and the Payment Due Date. Both also come on each monthly statement and by SMS alert.'],
+  change_note='If you took SBI Card’s Encash loan on your card, its terms say no billing cycle change is accepted until every Encash repayment has been cleared.',
+  extra_faq=[('How many days after the statement date is the SBI credit card due date?', 'In SBI Card’s MITC examples the payment due date is 20 days after the statement date (statement on the 2nd, due on the 22nd). Your own statement and SMS alert show the exact date.'),
+             ('How do I check my SBI credit card billing date?', 'Log in to sbicard.com or the SBI Card app, open the Dashboard, choose your card, and read the Last Billed Date and Payment Due Date in the card summary. Both are also on every statement.')],
+  sources=[('SBI Card Most Important Terms & Conditions (English MITC)', 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/english-mitc.pdf'),
+           ('SBI Card FAQ: Statement / Billing related (Q6, billing date and changing it)', 'https://www.sbicard.com/en/faq/statement-billing-related.page'),
+           ('SBI Card Encash / Encash Inline terms (billing cycle change after repayment)', 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/encash-Inline-tnc.pdf')]),
 dict(slug='icici-bank', name='ICICI Bank', free='18 to 48 days',
   facts=['The interest-free period ranges from 18 to 48 days depending on when you buy, and a grace period of 3 days is given after the payment due date.',
          'If you don’t pay the total amount due by the due date and grace period, the interest-free period is cancelled.',
@@ -327,12 +334,33 @@ dict(slug='axis-bank', name='Axis Bank', free='20 to 50 days, depending on the d
   sources=[('Axis Bank credit card Most Important Terms and Conditions', 'https://www.axisbank.com/docs/default-source/ld/soc/credit-cards/mitc-credit-cards')]),
 ]
 
+import datetime as _dt
+def _due_table(k):
+    """Worked dates for banks whose MITC states a fixed gap between statement and due date. Example month: January 2027."""
+    d = k.get('due_after')
+    if not d: return ''
+    n = html.escape(k['name']); rows = ''
+    for day in (2, 5, 10, 15, 20, 25):
+        st = _dt.date(2027, 1, day); due = st + _dt.timedelta(days=d); first = st + _dt.timedelta(days=1)
+        nxt = _dt.date(2027, 2, day); ndue = nxt + _dt.timedelta(days=d)
+        rows += f'<tr><td>{st.day} Jan</td><td>{due.day} {due.strftime("%b")}</td><td>{first.day} Jan to {nxt.day} Feb</td><td>{ndue.day} {ndue.strftime("%b")}</td><td>{(ndue - first).days} days</td></tr>'
+    return f'''<section id="dates"><h2>{n} statement date and due date: worked dates</h2>
+<p>{n}’s MITC puts the payment due date {d} days after the statement date. Here is what that gives for a statement in January 2027. A purchase made the day after a statement date lands on the next bill, so it gets the longest time to pay; one made on the statement date itself gets only {d} days.</p>
+<div class="tw"><table class="cmp"><thead><tr><th>Statement date</th><th>Bill due</th><th>Next billing cycle</th><th>Its bill due</th><th>Longest interest-free days</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">Computed from the {d}-day gap in {n}’s MITC examples. The dates on your own statement win.</p></section>
+'''
+def _how_html(k):
+    if not k.get('how'): return ''
+    n = html.escape(k['name'])
+    return f'<section><h2>How to check your {n} billing date and due date</h2><ol class="list">{"".join(f"<li>{html.escape(x)}</li>" for x in k["how"])}</ol></section>\n'
+
 def bank_page(k):
     path = f'/credit-card-statement-date/{k["slug"]}'
     n = k['name']
-    title = f'{n} Credit Card Billing Cycle & Due Date | Self Streak'
+    asof = k.get('as_of', AS_OF)
+    title = f'{k.get("title_name", n + " Credit Card")} Billing Cycle & Due Date | Self Streak'
     if len(title) > 60: title = f'{n} Card Billing Cycle & Due Date | Self Streak'
-    h1 = f'{n} credit card billing cycle, statement date and due date'
+    h1 = f'{k.get("h1_name", n + " credit card")} billing cycle, statement date and due date'
     change = next(f for f in k['facts'] if 'chang' in f)
     grace = next((f for f in k['facts'] if 'grace' in f), None)
     desc = f'{n} credit card billing cycle explained from its official terms: interest-free period of {k["free"].split(",")[0]}, when the bill is due, grace days and changing the date.'
@@ -341,16 +369,17 @@ def bank_page(k):
            (f'When is my {n} credit card bill generated?', f'On your statement date (also called the billing date or bill generation date), once a month. The bill covers every transaction since the previous statement date. It is printed on each {n} statement, and the payment due date comes after it.'),
            (f'Can I change my {n} credit card billing cycle?', change),
            *([(f'Is there a grace period after the {n} credit card due date?', grace)] if grace else []),
+           *k.get('extra_faq', []),
            ('Do I need my card number to track this in Self Streak?', 'No. Add the card’s limit, statement day and due day, and Self Streak tracks this bill and next bill and reminds you before each due date.')]
     others = ''.join(f'<a href="/credit-card-statement-date/{o["slug"]}">{html.escape(o["name"])}</a>' for o in BANKS if o is not k)
     inner = f'''<header style="padding-top:20px"><div class="wrap"><div class="kick">Credit cards</div>
 <h1>{html.escape(h1)}</h1>
 <p class="lead">Your {html.escape(n)} credit card billing cycle is the month between two statement dates. The bill is generated on the statement date, and you pay it by the due date printed on that statement. Below is how {html.escape(n)}’s own most important terms and conditions (MITC) set the interest-free period, grace days and the rules for changing your cycle.</p>
 <p class="short"><b>Short answer:</b> On {html.escape(n)} cards the interest-free period is {html.escape(k["free"])}. Pay the <b>total amount due</b> by the due date on your statement and you pay no interest. Your exact dates are printed on each statement.</p>
-<p class="upd">Checked against {html.escape(n)}’s published terms on {AS_OF}. Terms differ by card; your card’s MITC wins. Updated {bp.UPDATED}.</p></div></header>
+<p class="upd">Checked against {html.escape(n)}’s published terms on {asof}. Terms differ by card; your card’s MITC wins. Updated {bp.UPDATED}.</p></div></header>
 <main class="wrap">
 <section><h2>What {html.escape(n)}’s terms say</h2><ul class="list">{"".join(f"<li>{html.escape(f)}</li>" for f in k["facts"])}</ul></section>
-<section><h2>How to change your {html.escape(n)} billing cycle</h2><p>{html.escape(change)}</p>
+{_due_table(k)}{_how_html(k)}<section><h2>How to change your {html.escape(n)} billing cycle</h2><p>{html.escape(change)}</p>{f"<p>{html.escape(k['change_note'])}</p>" if k.get('change_note') else ''}
 <p>RBI’s credit card rules require every card issuer to give cardholders at least a one-time option to change the billing cycle to suit them. Choose a statement date whose due date falls a few days after your salary arrives, so the money is in your account when the bill is due.</p></section>
 <section><h2>What this means for you</h2><ul class="list"><li>Make big planned purchases just after your statement date to get the longest time to pay.</li>
 <li>Pay a few working days before the due date, so the money reaches the card account in time.</li>
