@@ -132,3 +132,10 @@ Next, one per autopilot run, highest value first:
 - [ ] Next daily item: Notion habit tracker guide or the 30-day challenge tracker template (both in the 15 Nov list); or pull /emi-calculator/car-loan and /emi-calculator/home-loan queries and apply the amount-table pattern if amount queries show up.
 - [ ] Weekly run due 2026-12-05 (bank "billing cycle" re-check, /habit-tracker-template and /blog/habit-tracker-app-vs-excel merge decision).
 - [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 24 Nov–1 Dec on 13 visitors.
+
+## Added 2026-12-02
+- [x] ~~SBI billing cycle page~~ Shipped 2026-12-02 (worked dates table, check/change steps from SBI Card's FAQ). Re-check "sbi credit card billing cycle" (11.6) and "sbi card billing cycle" (16.9) around 2026-12-16.
+- [ ] Weekly run 2026-12-05: apply the same pattern to /credit-card-statement-date/hdfc-bank (258 impressions in 3 months, 0 clicks) and /credit-card-statement-date/axis-bank (134): a worked-dates table only where the bank's own MITC states the gap (Axis: due 20 days after billing date; HDFC: billing 4th → due 24th example), plus "how to check" steps only from the bank's own FAQ.
+- [ ] /budget-template-india was the most-viewed page this week (11 of 21 views), mostly direct/internal. Check its Search Console queries at the weekly run.
+- [ ] Next daily item after that: Notion habit tracker guide or 30-day challenge tracker template (15 Nov list). /emi-calculator/car-loan has 4 impressions in 3 months, so skip the amount-table pattern there for now.
+- [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 25 Nov–2 Dec on 16 visitors.
