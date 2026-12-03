@@ -139,3 +139,9 @@ Next, one per autopilot run, highest value first:
 - [ ] /budget-template-india was the most-viewed page this week (11 of 21 views), mostly direct/internal. Check its Search Console queries at the weekly run.
 - [ ] Next daily item after that: Notion habit tracker guide or 30-day challenge tracker template (15 Nov list). /emi-calculator/car-loan has 4 impressions in 3 months, so skip the amount-table pattern there for now.
 - [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 25 Nov–2 Dec on 16 visitors.
+
+## Added 2026-12-03
+- [x] ~~HDFC billing cycle page~~ Shipped 2026-12-03 (MITC due/grace examples, change channels, dead MITC link replaced). Re-check "hdfc credit card billing cycle" (11.8) and "hdfc credit card statement date" (8.8) around 2026-12-17.
+- [ ] **Weekly run 2026-12-05**: /emi-calculator/education-loan impressions fell 94% (Search Console insight, 3 Dec). Pull its queries and positions before/after the 22 Nov moratorium change and decide whether to revert the title change. Also: Axis page (worked-dates table is valid there: the MITC states due = billing date + 20 days); /habit-tracker-template + /blog/habit-tracker-app-vs-excel merge decision; /budget-template-india queries.
+- [ ] Update ICICI and Axis source URLs to their new .bank.in addresses (both redirect today: icici.bank.in …/mitc_cc.pdf, icici.bank.in/personal-banking/cards/credit-card/faqs, axis.bank.in …/mitc-credit-cards.pdf), and re-read each before changing a fact.
+- [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 26 Nov–3 Dec on 16 visitors (last sign-up 21–28 Nov).
