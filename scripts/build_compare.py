@@ -299,12 +299,19 @@ def build():
 # ---------------- per-bank statement date / due date pages ----------------
 # Only facts stated in each bank's own MITC (most important terms and conditions) or FAQ, checked AS_OF. Re-read the PDF before changing a line.
 BANKS = [
-dict(slug='hdfc-bank', name='HDFC Bank', free='20 to 50 days, depending on the card',
+dict(slug='hdfc-bank', name='HDFC Bank', title_name='HDFC Credit Card', h1_name='HDFC credit card', free='20 to 50 days, depending on the card', as_of='3 December 2026',
   facts=['The interest-free period ranges from 20 to 50 days depending on the card. It does not apply if the previous month’s balance was not cleared in full, or if you withdrew cash from an ATM.',
          'In HDFC Bank’s own example, a billing date of the 4th has a payment due date of the 24th, so a purchase on 14 April gets 41 days of credit and one on 2 May gets 23 days.',
+         'HDFC Bank sends your statement every month on a pre-determined date (your statement date), by email or post as you choose. The payment due date is printed on it.',
          'The due date on the statement is the date by which the money must reach the card account. 3 grace days are given before the account is reported as past due and a late fee is charged, but days past due and late fees are counted from the printed due date.',
-         'You can change your billing cycle at least once by raising a service request. If you never choose one, a default cycle is set from your account opening date.'],
-  sources=[('HDFC Bank credit card MITC (version 1.64, updated 6 Nov 2025)', 'https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Manage%20Your%20Credit%20Cards%20PDFs/MITC%201.64.pdf')]),
+         'You can change your billing cycle at least once: call HDFC Bank phone banking, email customerservices.cards@hdfcbank.com, or send a letter.'],
+  examples=[('Most cards (MITC interest-free example)', '4 May', '24 May', 20, '27 May', False),
+            ('Most cards (MITC late-fee example)', '1 May 2022', '20 May 2022', 19, '23 May 2022', True),
+            ('Business cards: BizBlack Metal, BizPower, BizGrow, BizFirst, GIGA Business (interest-free example)', '4 May', '28 May', 24, '31 May', False),
+            ('Business cards (MITC late-fee example)', '1 May 2024', '25 May 2024', 24, '28 May 2024', True)],
+  extra_faq=[('How many days after the statement date is the HDFC credit card due date?', 'It depends on the card. In HDFC Bank’s MITC examples the due date is 19 to 20 days after the statement date on its regular cards (billing date 4th, due 24th) and 24 days on its business cards (billing date 4th, due 28th). Your statement shows the exact date.'),
+             ('What is the HDFC credit card grace date?', 'The grace date is 3 days after the payment due date. In HDFC Bank’s MITC example, a statement dated 1 May 2022 is due on 20 May and the grace date is 23 May. Pay after the due date but within those 3 days and the account is not reported as past due, but days past due and late fees are still counted from the due date.')],
+  sources=[('HDFC Bank credit card Key Fact Statement and MITC (Version 2.3, October 2024)', 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/mitc-1-64.pdf')]),
 dict(slug='sbi-card', name='SBI Card', title_name='SBI Credit Card', h1_name='SBI credit card', free='20 to 50 days', as_of='2 December 2026', due_after=20,
   facts=['The interest-free period on purchases ranges from 20 to 50 days, subject to the merchant submitting the transaction on time. It does not apply if the previous month’s balance was not cleared in full, or if you withdrew cash from an ATM.',
          'The payment due date is 20 days after the statement date in every worked example in SBI Card’s MITC: a statement on the 2nd is due on the 22nd, and a statement on 15 July is due on 5 August. You can pay anything from the minimum amount due to the full amount.',
@@ -349,6 +356,17 @@ def _due_table(k):
 <div class="tw"><table class="cmp"><thead><tr><th>Statement date</th><th>Bill due</th><th>Next billing cycle</th><th>Its bill due</th><th>Longest interest-free days</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="note">Computed from the {d}-day gap in {n}’s MITC examples. The dates on your own statement win.</p></section>
 '''
+def _examples_html(k):
+    """For banks whose MITC gives several examples with different gaps: show them as stated, never a fixed rule."""
+    ex = k.get('examples')
+    if not ex: return ''
+    n = html.escape(k['name'])
+    rows = ''.join(f'<tr><td>{html.escape(c)}</td><td>{st}</td><td>{due}</td><td>{gap} days</td><td>{gr}{"" if stated else "*"}</td></tr>' for c, st, due, gap, gr, stated in ex)
+    return f'''<section id="dates"><h2>{n} statement date, due date and grace date: examples</h2>
+<p>{n} does not use one fixed gap between the statement date and the due date. These are the examples in its own MITC: the due date comes 19 to 24 days after the statement date, and 3 grace days follow the due date.</p>
+<div class="tw"><table class="cmp"><thead><tr><th>Card type</th><th>Statement date</th><th>Payment due date</th><th>Days after statement</th><th>Grace date</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">From {n}’s MITC. *Grace date worked out as due date + 3 days, per the MITC’s 3 grace days. The dates on your own statement win.</p></section>
+'''
 def _how_html(k):
     if not k.get('how'): return ''
     n = html.escape(k['name'])
@@ -379,7 +397,7 @@ def bank_page(k):
 <p class="upd">Checked against {html.escape(n)}’s published terms on {asof}. Terms differ by card; your card’s MITC wins. Updated {bp.UPDATED}.</p></div></header>
 <main class="wrap">
 <section><h2>What {html.escape(n)}’s terms say</h2><ul class="list">{"".join(f"<li>{html.escape(f)}</li>" for f in k["facts"])}</ul></section>
-{_due_table(k)}{_how_html(k)}<section><h2>How to change your {html.escape(n)} billing cycle</h2><p>{html.escape(change)}</p>{f"<p>{html.escape(k['change_note'])}</p>" if k.get('change_note') else ''}
+{_due_table(k)}{_examples_html(k)}{_how_html(k)}<section><h2>How to change your {html.escape(n)} billing cycle</h2><p>{html.escape(change)}</p>{f"<p>{html.escape(k['change_note'])}</p>" if k.get('change_note') else ''}
 <p>RBI’s credit card rules require every card issuer to give cardholders at least a one-time option to change the billing cycle to suit them. Choose a statement date whose due date falls a few days after your salary arrives, so the money is in your account when the bill is due.</p></section>
 <section><h2>What this means for you</h2><ul class="list"><li>Make big planned purchases just after your statement date to get the longest time to pay.</li>
 <li>Pay a few working days before the due date, so the money reaches the card account in time.</li>
