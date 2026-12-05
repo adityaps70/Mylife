@@ -67,10 +67,10 @@ loan tracker excel,transactional,unknown,unknown,/emi-tracker-template,live,not 
 multiple loan emi tracker,transactional,unknown,unknown,/emi-tracker-template,live,not indexed (new),2026-11-16
 debt avalanche spreadsheet,transactional (wants a file),unknown,unknown,/debt-snowball-spreadsheet,live,not indexed (new),2026-11-18
 debt payoff spreadsheet india,transactional (wants a file),unknown,unknown,/debt-snowball-spreadsheet,live,not indexed (new),2026-11-18
-sbi credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/sbi-card,live (updated 2026-12-02),11.6 (19 impr, 3 mo),2026-12-02
+sbi credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/sbi-card,live (updated 2026-12-02),11.6 (19 impr,10.6 (21 impr, 28d),2026-12-05
 icici bank credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/icici-bank,live (retargeted 2026-11-21),8.7 (6 impr, 28d),2026-11-21
-axis bank credit card statement date,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live,6.9 (7 impr, 28d),2026-11-21
-axis bank credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (retargeted 2026-11-21),16.1 (8 impr, 28d),2026-11-28
+axis bank credit card statement date,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (worked dates + card dates 2026-12-05),15.5 (14 impr, 28d),2026-12-05
+axis bank credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (worked dates + card dates 2026-12-05),25.8 (12 impr, 28d),2026-12-05
 what is statement date credit card,informational,unknown,unknown,/blog/credit-card-statement-date-vs-due-date,live (H1 retargeted 2026-11-23),66.8 (49 impr, 28d),2026-11-28
 net worth calculator india,transactional,unknown,unknown,/net-worth-calculator,live,77.7 page-level (25 impr 28d; indexed per URL Inspection),2026-11-28
 net worth calculator in rupees,transactional,unknown,unknown,/net-worth-calculator,live (secondary),new 2026-11-24,2026-11-24
@@ -87,8 +87,11 @@ bike loan emi calculator,transactional,unknown,unknown,/emi-calculator/two-wheel
 sbi card billing cycle,informational,unknown,unknown,/credit-card-statement-date/sbi-card,live (updated 2026-12-02),16.9 (13 impr, 3 mo),2026-12-02
 sbi credit card billing date and due date,informational,unknown,unknown,/credit-card-statement-date/sbi-card,live (updated 2026-12-02),5.7 (6 impr, 3 mo),2026-12-02
 sbi card statement date,informational,unknown,unknown,/credit-card-statement-date/sbi-card,live (updated 2026-12-02),6.8 (6 impr, 3 mo),2026-12-02
-hdfc credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/hdfc-bank,live (title/H1 + examples 2026-12-03),11.8 (55 impr, 3m),2026-12-03
+hdfc credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/hdfc-bank,live (title/H1 + examples 2026-12-03),11.8 (55 impr,11.8 (56 impr, 28d),2026-12-05
 hdfc credit card statement date,informational,unknown,unknown,/credit-card-statement-date/hdfc-bank,live,8.8 (20 impr, 3m),2026-12-03
 hdfc bank credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/hdfc-bank,live,10.6 (13 impr, 3m),2026-12-03
 hdfc credit card bill generation date,informational,unknown,unknown,/credit-card-statement-date/hdfc-bank,live,19.0 (9 impr, 3m),2026-12-03
 hdfc credit card due date grace period,informational,unknown,unknown,/credit-card-statement-date/hdfc-bank,live,10.4 (5 impr, 3m),2026-12-03
+axis credit card billing cycle change,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (change section + fixed-date cards 2026-12-05),9.2 (6 impr, 28d),2026-12-05
+axis bank credit card bill generation date,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (worked dates 2026-12-05),63.6 (7 impr, 28d),2026-12-05
+axis bank flipkart credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (fixed-date card table 2026-12-05),47.7 (3 impr, 28d),2026-12-05
