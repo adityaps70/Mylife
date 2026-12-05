@@ -332,13 +332,21 @@ dict(slug='icici-bank', name='ICICI Bank', free='18 to 48 days',
          'ICICI Bank’s FAQ says the billing cycle can be changed once every six months, if the feature is available on your card and subject to the bank’s approval. Request it through Customer Care, the iMobile app or internet banking.'],
   sources=[('ICICI Bank credit card MITC (last updated 6 Nov 2026)', 'https://www.icicibank.com/managed-assets/docs/personal/cards/mitc_cc.pdf'),
            ('ICICI Bank credit card FAQs', 'https://www.icicibank.com/Personal-Banking/faq/card/credit-card-faqs.page')]),
-dict(slug='axis-bank', name='Axis Bank', free='20 to 50 days, depending on the date of the transaction',
-  facts=['The interest-free period ranges from 20 to 50 days depending on the transaction date. It is suspended for the current statement if any balance from the previous bill was not paid by the due date.',
-         'Billing cycle dates are the 1st, 7th, 10th, 12th, 13th, 15th, 18th, 20th, 22nd or 25th of the month, and the payment due date falls 20 days after the billing date.',
-         'You have a one-time option to change your statement date by calling Axis Phone Banking.',
-         'A late payment fee applies if nothing, or less than the minimum amount due, is received by the due date. A grace period of 3 days from the due date is allowed. If you pay by auto-debit and the due date is a Sunday, the debit happens on the next working day.',
+dict(slug='axis-bank', name='Axis Bank', title_name='Axis Bank Credit Card', h1_name='Axis Bank credit card', free='20 to 50 days, depending on the date of the transaction', as_of='5 December 2026', due_after=20,
+  cycle_days=(1, 7, 10, 12, 13, 15, 18, 20, 22, 25),
+  facts=['Axis Bank’s billing cycle dates are the 1st, 7th, 10th, 12th, 13th, 15th, 18th, 20th, 22nd and 25th of the month, and the payment due date falls 20 days after the billing date. In the MITC’s own examples, a statement on 11 April is due on 1 May, and a statement on 21 July is due on 10 August.',
+         'The interest-free period ranges from 20 to 50 days depending on the transaction date. In Axis Bank’s example (statement 21 June to 21 July, due 10 August), a purchase on 24 June gets 47 days and one on 18 July gets 23 days. It is suspended for the current statement if any balance from the previous bill was not paid by the due date.',
+         'Axis Bank sends a statement once a month, by post or email, if there was any transaction or an outstanding balance of more than ₹100. The payment due date is printed on it. Not receiving a statement does not move the due date.',
+         'You have a one-time option to change your statement date to one of Axis Bank’s billing cycle dates by calling Axis Phone Banking.',
+         'A late payment fee applies if nothing, or less than the minimum amount due, is received by the due date. A grace period of 3 days from the due date is allowed: the account is reported as past due and late charges apply only after 3 days, but they are counted from the due date on the statement. If you pay by auto-debit and the due date is a Sunday, the debit happens on the next working day.',
          'Cash withdrawals always carry interest from the transaction date.'],
-  sources=[('Axis Bank credit card Most Important Terms and Conditions', 'https://www.axisbank.com/docs/default-source/ld/soc/credit-cards/mitc-credit-cards')]),
+  fixed=[('Miles & More cards', '25th'), ('Vistara cards', '22nd'), ('Signature card', '18th'), ('Ace credit card', '15th'), ('Axis Bank Freecharge Plus credit card', '12th'), ('Flipkart Axis Bank credit cards', 'fixed (date not stated on the page)')],
+  change_note='Axis Bank’s support page says Miles & More, Flipkart Axis Bank, Ace, Freecharge Plus and Signature cards have a fixed billing cycle. Holders of other cards can call or chat with Axis Bank to ask for a change to one of the available dates.',
+  extra_faq=[('How many days after the statement date is the Axis Bank credit card due date?', 'Twenty days. Axis Bank’s MITC says the due date falls 20 days after the billing cycle date: a statement on 11 April is due on 1 May. Your statement shows the exact date.'),
+             ('What are the Axis Bank credit card billing dates?', 'The 1st, 7th, 10th, 12th, 13th, 15th, 18th, 20th, 22nd or 25th of the month, per Axis Bank’s MITC. Axis Bank’s support page gives some cards a set date: Miles & More 25th, Vistara 22nd, Signature 18th, Ace 15th, Freecharge Plus 12th.'),
+             ('Can I change the billing cycle on a Flipkart Axis Bank or Ace credit card?', 'Axis Bank’s support page lists Flipkart Axis Bank, Ace, Miles & More, Freecharge Plus and Signature cards as having a fixed billing cycle, so the date may not be changeable on these cards. Ask Axis Phone Banking to confirm for your card.')],
+  sources=[('Axis Bank credit card Most Important Terms and Conditions (dated 18 Nov 2026)', 'https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf'),
+           ('Axis Bank support: What are the possible billing cycle dates for my credit card', 'https://application.axis.bank.in/webforms/axis-support/sub-issues/Cards-Credit-statement-7.aspx')]),
 ]
 
 import datetime as _dt
@@ -347,14 +355,23 @@ def _due_table(k):
     d = k.get('due_after')
     if not d: return ''
     n = html.escape(k['name']); rows = ''
-    for day in (2, 5, 10, 15, 20, 25):
+    for day in k.get('cycle_days', (2, 5, 10, 15, 20, 25)):
         st = _dt.date(2027, 1, day); due = st + _dt.timedelta(days=d); first = st + _dt.timedelta(days=1)
         nxt = _dt.date(2027, 2, day); ndue = nxt + _dt.timedelta(days=d)
         rows += f'<tr><td>{st.day} Jan</td><td>{due.day} {due.strftime("%b")}</td><td>{first.day} Jan to {nxt.day} Feb</td><td>{ndue.day} {ndue.strftime("%b")}</td><td>{(ndue - first).days} days</td></tr>'
     return f'''<section id="dates"><h2>{n} statement date and due date: worked dates</h2>
 <p>{n}’s MITC puts the payment due date {d} days after the statement date. Here is what that gives for a statement in January 2027. A purchase made the day after a statement date lands on the next bill, so it gets the longest time to pay; one made on the statement date itself gets only {d} days.</p>
 <div class="tw"><table class="cmp"><thead><tr><th>Statement date</th><th>Bill due</th><th>Next billing cycle</th><th>Its bill due</th><th>Longest interest-free days</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="note">Computed from the {d}-day gap in {n}’s MITC examples. The dates on your own statement win.</p></section>
+<p class="note">Computed from the {d}-day gap in {n}’s MITC{" for each of its billing cycle dates" if k.get("cycle_days") else " examples"}. The dates on your own statement win.</p></section>
+{_fixed_html(k)}'''
+def _fixed_html(k):
+    fx = k.get('fixed')
+    if not fx: return ''
+    n = html.escape(k['name'])
+    rows = ''.join(f'<tr><td>{html.escape(c)}</td><td>{html.escape(d)}</td></tr>' for c, d in fx)
+    return f'''<section id="fixed"><h2>{n} cards with their own billing date</h2>
+<p>{n}’s support page gives these cards a set billing date each month. Add 20 days for the due date.</p>
+<div class="tw"><table class="cmp"><thead><tr><th>Card</th><th>Billing date each month</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 '''
 def _examples_html(k):
     """For banks whose MITC gives several examples with different gaps: show them as stated, never a fixed rule."""
