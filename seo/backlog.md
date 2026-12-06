@@ -148,8 +148,15 @@ Next, one per autopilot run, highest value first:
 
 ## Added 2026-12-05 (weekly)
 - [x] ~~Axis billing cycle page~~ Shipped 2026-12-05 (worked dates for all 10 MITC billing dates, card-specific dates, 3 FAQs). Re-check "axis bank credit card statement date" (15.5) and "axis credit card billing cycle change" (9.2) around 2026-12-19.
-- [ ] **Next daily item: ICICI billing cycle page** (114 impressions in the last 7 days, up from 15; "icici bank credit card billing cycle" 8 at 17.4, "icici credit card statement date" 4 at 16.5). Re-read ICICI's MITC and FAQ at their new icici.bank.in addresses first, update the source URLs, and use the same pattern (h1_name/title_name, examples only as stated, extra FAQs).
+- [x] ~~ICICI billing cycle page~~ Shipped 2026-12-06. Was: **Next daily item: ICICI billing cycle page** (114 impressions in the last 7 days, up from 15; "icici bank credit card billing cycle" 8 at 17.4, "icici credit card statement date" 4 at 16.5). Re-read ICICI's MITC and FAQ at their new icici.bank.in addresses first, update the source URLs, and use the same pattern (h1_name/title_name, examples only as stated, extra FAQs).
 - [ ] **/habit-tracker-template is still "Crawled – currently not indexed"** (5 Dec), and so is /blog/habit-tracker-app-vs-excel. A 301 would need a change in src/worker.js, which the autopilot can't make. Next run: set the blog post's canonical to /habit-tracker-template and move its unique paragraphs (paper vs Excel vs app) into the template page, so one page owns the topic. The blog gets no traffic. **Owner:** if you'd rather 301 it, add the redirect in src/worker.js.
 - [ ] Competitor sitemap diffs (habitify.me, pocketclear.app, timelybills.app) were skipped this week; do them at the 2026-12-12 weekly run.
 - [ ] Monthly run due 2026-12-13 (keyword map rebuilt 13 Nov).
 - [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 28 Nov–5 Dec on 18 visitors.
+
+## Added 2026-12-06
+- [ ] Re-check "icici bank credit card billing cycle" (17.4) and "icici credit card statement date" (16.5) around 2026-12-20.
+- [ ] **Next daily item:** merge /blog/habit-tracker-app-vs-excel into /habit-tracker-template (canonical to the template page, move the paper vs Excel vs app paragraphs), so one page owns the topic. Both are "Crawled – currently not indexed".
+- [ ] Weekly run due 2026-12-12 (competitor sitemap diffs too); monthly keyword map rebuild due 2026-12-13.
+- [ ] First chatgpt.com referral appeared this week (1 view); landing page not attributed (analytics still missing).
+- [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 29 Nov–6 Dec on 17 visitors.
