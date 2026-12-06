@@ -325,13 +325,21 @@ dict(slug='sbi-card', name='SBI Card', title_name='SBI Credit Card', h1_name='SB
   sources=[('SBI Card Most Important Terms & Conditions (English MITC)', 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/english-mitc.pdf'),
            ('SBI Card FAQ: Statement / Billing related (Q6, billing date and changing it)', 'https://www.sbicard.com/en/faq/statement-billing-related.page'),
            ('SBI Card Encash / Encash Inline terms (billing cycle change after repayment)', 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/encash-Inline-tnc.pdf')]),
-dict(slug='icici-bank', name='ICICI Bank', free='18 to 48 days',
-  facts=['The interest-free period ranges from 18 to 48 days depending on when you buy, and a grace period of 3 days is given after the payment due date.',
-         'If you don’t pay the total amount due by the due date and grace period, the interest-free period is cancelled.',
-         'Cash withdrawals have no interest-free period: interest applies from the date of the transaction.',
-         'ICICI Bank’s FAQ says the billing cycle can be changed once every six months, if the feature is available on your card and subject to the bank’s approval. Request it through Customer Care, the iMobile app or internet banking.'],
-  sources=[('ICICI Bank credit card MITC (last updated 6 Nov 2026)', 'https://www.icicibank.com/managed-assets/docs/personal/cards/mitc_cc.pdf'),
-           ('ICICI Bank credit card FAQs', 'https://www.icicibank.com/Personal-Banking/faq/card/credit-card-faqs.page')]),
+dict(slug='icici-bank', name='ICICI Bank', title_name='ICICI Credit Card', free='18 to 48 days, depending on the date of purchase', as_of='6 December 2026', due_after=18,
+  due_basis='In both of ICICI Bank’s MITC examples the payment due date is 18 days after the statement date (statement 8 October, due 26 October; statement 15 May, due 2 June), which matches its 18 to 48 day interest-free range.',
+  facts=['The interest-free period ranges from 18 to 48 days depending on the date of purchase, and a grace period of 3 days is given after the payment due date.',
+         'In ICICI Bank’s MITC examples the payment due date is 18 days after the statement date: a statement dated 8 October 2025 is due on 26 October 2025, and the statement for 15 April to 15 May 2025 is due on 2 June 2025. In that second example a purchase on 24 April gets 40 days interest-free and one on 14 May gets 20 days.',
+         'If the total amount due is not paid by the due date plus the 3 grace days, there is no interest-free period. Paying at least the minimum amount due within that time avoids a late payment charge, but interest is then charged from each transaction date.',
+         'Only transactions the merchant settles before the statement date appear on the current bill. One settled after it moves to the next statement.',
+         'ICICI Bank bills monthly. It sends the statement as an e-statement to your registered email ID and does not send a physical statement; you can download it from the iMobile app or internet banking. No statement is generated for a month with no transactions and nothing outstanding.',
+         'ICICI Bank’s FAQ says you can request a change in your billing cycle once every six months, if the feature is available on your card. Approval is subject to the bank’s internal policies.',
+         'Cash withdrawals have no interest-free period: interest is charged from the date of the transaction until it is paid.'],
+  how=['In the iMobile app, go to Cards & Forex, then View Statement, to see the current, last or past statements.', 'In internet banking, go to Cards, then Credit Cards.', 'The statement shows your statement date, the total and minimum amount due, and the payment due date. It is also emailed to your registered email ID each month.'],
+  extra_faq=[('How many days after the statement date is the ICICI credit card due date?', 'In both examples in ICICI Bank’s MITC it is 18 days: a statement dated 8 October is due on 26 October, and one dated 15 May is due on 2 June. A 3-day grace period follows the due date. Your statement shows the exact date.'),
+             ('How do I check my ICICI credit card statement date?', 'Open the iMobile app and go to Cards & Forex, then View Statement, or log in to internet banking and go to Cards, then Credit Cards. The statement shows the statement date and the payment due date.'),
+             ('Does ICICI Bank send a paper credit card statement?', 'No. ICICI Bank’s MITC says the statement is sent as an e-statement to your registered email ID and a physical statement is not sent. You can download and print it from the iMobile app or internet banking.')],
+  sources=[('ICICI Bank credit card MITC (last updated 19 Nov 2026)', 'https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf'),
+           ('ICICI Bank credit card FAQs', 'https://www.icici.bank.in/personal-banking/cards/credit-card/faqs')]),
 dict(slug='axis-bank', name='Axis Bank', title_name='Axis Bank Credit Card', h1_name='Axis Bank credit card', free='20 to 50 days, depending on the date of the transaction', as_of='5 December 2026', due_after=20,
   cycle_days=(1, 7, 10, 12, 13, 15, 18, 20, 22, 25),
   facts=['Axis Bank’s billing cycle dates are the 1st, 7th, 10th, 12th, 13th, 15th, 18th, 20th, 22nd and 25th of the month, and the payment due date falls 20 days after the billing date. In the MITC’s own examples, a statement on 11 April is due on 1 May, and a statement on 21 July is due on 10 August.',
@@ -360,7 +368,7 @@ def _due_table(k):
         nxt = _dt.date(2027, 2, day); ndue = nxt + _dt.timedelta(days=d)
         rows += f'<tr><td>{st.day} Jan</td><td>{due.day} {due.strftime("%b")}</td><td>{first.day} Jan to {nxt.day} Feb</td><td>{ndue.day} {ndue.strftime("%b")}</td><td>{(ndue - first).days} days</td></tr>'
     return f'''<section id="dates"><h2>{n} statement date and due date: worked dates</h2>
-<p>{n}’s MITC puts the payment due date {d} days after the statement date. Here is what that gives for a statement in January 2027. A purchase made the day after a statement date lands on the next bill, so it gets the longest time to pay; one made on the statement date itself gets only {d} days.</p>
+<p>{html.escape(k['due_basis']) if k.get('due_basis') else f'{n}’s MITC puts the payment due date {d} days after the statement date.'} Here is what that gives for a statement in January 2027. A purchase made the day after a statement date lands on the next bill, so it gets the longest time to pay; one made on the statement date itself gets only {d} days.</p>
 <div class="tw"><table class="cmp"><thead><tr><th>Statement date</th><th>Bill due</th><th>Next billing cycle</th><th>Its bill due</th><th>Longest interest-free days</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="note">Computed from the {d}-day gap in {n}’s MITC{" for each of its billing cycle dates" if k.get("cycle_days") else " examples"}. The dates on your own statement win.</p></section>
 {_fixed_html(k)}'''
