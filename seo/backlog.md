@@ -160,3 +160,10 @@ Next, one per autopilot run, highest value first:
 - [ ] Weekly run due 2026-12-12 (competitor sitemap diffs too); monthly keyword map rebuild due 2026-12-13.
 - [ ] First chatgpt.com referral appeared this week (1 view); landing page not attributed (analytics still missing).
 - [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 29 Nov–6 Dec on 17 visitors.
+
+## Added 2026-12-07
+- [x] ~~Merge /blog/habit-tracker-app-vs-excel into /habit-tracker-template~~ Shipped 2026-12-07 (canonical on the post, 3-way table, research section, 2 FAQs; indexing requested).
+- [ ] Weekly run 2026-12-12: re-inspect /habit-tracker-template. If it's indexed, done. If it's still "Crawled – currently not indexed", the page needs links from outside the site (template roundups, see backlinks.md), not more text. **Owner (optional):** a 301 from /blog/habit-tracker-app-vs-excel to /habit-tracker-template in src/worker.js would be cleaner than the canonical.
+- [ ] Next daily item: 30-day challenge tracker template or the Notion habit tracker guide (15 Nov list); read the top 5 results first and skip if there's nothing new to add.
+- [ ] Weekly run due 2026-12-12 (competitor sitemap diffs, billing-cycle re-checks); monthly keyword map rebuild due 2026-12-13.
+- [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 30 Nov–7 Dec on 16 visitors.
