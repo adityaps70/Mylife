@@ -3,6 +3,8 @@ and llms.txt. Run `python3 scripts/build-pages.py` (it calls build() here)."""
 import html, json, os, re
 import build_pages as bp
 from blog_posts import POSTS
+# Posts merged into another page keep their URL with a canonical to that page, and are left out of every list and the sitemap.
+LISTED = [p for p in POSTS if not p.get('canonical')]
 
 B, UPDATED = bp.B, bp.UPDATED
 def inr(n):
@@ -217,7 +219,7 @@ const saved=(E*n-P)-int;oS.textContent=x>0?`${{n-m}} months sooner`:'–';oNote.
 <section><h2>How EMI is calculated</h2><p>EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where P is the loan amount, r is the monthly rate (yearly rate ÷ 12 ÷ 100) and n is the number of months. All tables on this page use this reducing-balance formula.</p>
 <p>Once you have the loan, <a href="/emi-calculator">Self Streak tracks every EMI</a> with a reminder before each due date and shows your <a href="/debt-payoff-planner">debt-free date</a>. Prefer a spreadsheet? The free <a href="/emi-tracker-template">EMI tracker Excel sheet</a> puts every loan in one place, with the balance left today, interest paid so far and a prepayment column.</p></section>
 <section><h2>Questions</h2>{"".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)}</section>
-<section><h2>Related guides</h2><div class="guides">{"".join(f'<a href="/blog/{q["slug"]}">{html.escape(q["h1"])}<span>{html.escape(q["desc"])}</span></a>' for q in POSTS if q["slug"] in LOAN_GUIDES)}</div></section>
+<section><h2>Related guides</h2><div class="guides">{"".join(f'<a href="/blog/{q["slug"]}">{html.escape(q["h1"])}<span>{html.escape(q["desc"])}</span></a>' for q in LISTED if q["slug"] in LOAN_GUIDES)}</div></section>
 {bp.FINAL}
 <section><h2 style="font-size:20px">Other EMI calculators</h2><div class="more"><a href="/emi-calculator">All loans</a>{others}</div></section></main>'''
     graph = [{"@type": "WebPage", "@id": B + path + "#page", "url": B + path, "name": f"{name} EMI calculator", "description": desc,
@@ -244,7 +246,7 @@ def post_page(p):
     toc = ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', p['body']))
     src = ''.join((f'<li><a href="{u}" rel="noopener" target="_blank">{html.escape(t)}</a></li>' if u else f'<li>{html.escape(t)}</li>') for t, u in p['sources'])
     tool = p['hubs'][0]
-    others = [q for q in POSTS if q is not p and set(q['hubs']) & set(p['hubs'])] or [q for q in POSTS if q is not p]
+    others = [q for q in LISTED if q is not p and set(q['hubs']) & set(p['hubs'])] or [q for q in LISTED if q is not p]
     rel = (f'<a href="/{tool}">{html.escape(TOOL_NAMES[tool])}<span>Try it: the Self Streak tool this guide is about.</span></a>'
            + ''.join(f'<a href="/blog/{q["slug"]}">{html.escape(q["h1"])}<span>{html.escape(q["desc"])}</span></a>' for q in others[:2]))
     inner = f'''<article><header style="padding-top:20px"><div class="wrap"><div class="kick">{html.escape(p["kicker"])}</div>
@@ -263,7 +265,7 @@ def post_page(p):
               "isPartOf": {"@id": B + "/blog#blog"}, "about": p.get('about', [])}]
     head = f'<meta property="article:published_time" content="{p["date"]}"><meta property="article:modified_time" content="{bp.UPDATED}"><meta name="author" content="{AUTHOR_NAME}">\n'
     return path, words, bp.shell(path, p['title'], p['desc'], p['h1'], graph,
-                                 [('Self Streak', '/'), ('Guides', '/blog'), (p['nav'], path)], inner, og_type='article', head_extra=head)
+                                 [('Self Streak', '/'), ('Guides', '/blog'), (p['nav'], path)], inner, og_type='article', head_extra=head, canonical=p.get('canonical'))
 
 def blog_index(posts):
     path = '/blog'
@@ -282,19 +284,20 @@ def build():
     for L in LOANS:
         path, page = loan_page(L); bp.write(path, page)
     for p in POSTS:
-        path, words, page = post_page(p); bp.write(path, page)
+        path, words, page = post_page(p); bp.write(path, page, sitemap=not p.get('canonical'))
         assert words >= 700, (p['slug'], words)
         print(f'  {path}: {words} words')
+        if p.get('canonical'): continue
         for slug in p['hubs']:
             bp.GUIDES_FOR.setdefault(slug, []).append((path, p['h1'], p['desc']))
     bp.GUIDES_FOR.setdefault('emi-calculator', [])[0:0] = [(f'/emi-calculator/{L["slug"]}', f'{L["name"]} EMI calculator', 'Ready EMI tables, interest by year and prepayment savings.') for L in LOANS]
-    bp.write('/blog', blog_index(POSTS))
+    bp.write('/blog', blog_index(LISTED))
 
 def extra_pages():
     """/about (the author page blog posts link to) and the styled 404 page."""
     path = '/about'
     desc = 'Self Streak is built in Lucknow by Aditya Pratap Singh, who also writes its guides on budgeting, credit cards, EMIs, habits, water and protein.'
-    guides = ''.join(f'<a href="/blog/{p["slug"]}">{html.escape(p["h1"])}<span>{html.escape(p["desc"])}</span></a>' for p in POSTS)
+    guides = ''.join(f'<a href="/blog/{p["slug"]}">{html.escape(p["h1"])}<span>{html.escape(p["desc"])}</span></a>' for p in LISTED)
     inner = f'''<header style="padding-top:20px"><div class="wrap"><div class="kick">About</div><h1>About Self Streak</h1>
 <p class="lead">Self Streak is one app for the things people in India try to keep on track every day: habits and streaks, spending in rupees, credit card bills and EMIs, water and protein.</p></div></header>
 <main class="wrap">
@@ -334,7 +337,7 @@ def llms(urls, extra=()):
              '## Product']
     lines += [f'- [{pages[s]["h1"]}]({B}/{s}): {pages[s]["desc"]}' for s in pages]
     lines += ['', '## Free calculators'] + [f'- [{L["name"]} EMI calculator]({B}/emi-calculator/{L["slug"]}): EMI tables by amount and tenure, interest by year and prepayment savings at an example {L["rate"]:g}% rate.' for L in LOANS]
-    lines += ['', '## Guides'] + [f'- [{p["h1"]}]({B}/blog/{p["slug"]}): {p["desc"]}' for p in POSTS]
+    lines += ['', '## Guides'] + [f'- [{p["h1"]}]({B}/blog/{p["slug"]}): {p["desc"]}' for p in LISTED]
     lines += list(extra)
     lines += ['', '## Key facts',
               '- Price: free plan for habits, water, expenses and streaks. Plus (₹199 a month, 7-day free trial) adds AI logging, photo scans, reminders and more. Paid on the web via Razorpay or Cashfree.',

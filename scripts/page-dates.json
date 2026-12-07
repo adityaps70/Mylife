@@ -4,12 +4,12 @@
   "modified": "2026-11-14"
  },
  "/about": {
-  "hash": "d7573c1d45e71044",
-  "modified": "2026-11-23"
+  "hash": "6bf6836ddf1cff1c",
+  "modified": "2026-12-07"
  },
  "/blog": {
-  "hash": "d5a4b8d45257ff16",
-  "modified": "2026-11-23"
+  "hash": "e03143e7a10c0853",
+  "modified": "2026-12-07"
  },
  "/blog/50-30-20-budget-rule-india": {
   "hash": "2f8ce5e1c6c1950a",
@@ -24,12 +24,12 @@
   "modified": "2026-11-23"
  },
  "/blog/habit-tracker-app-vs-excel": {
-  "hash": "3f789ebde774af18",
-  "modified": "2026-11-30"
+  "hash": "4e3d1ea88331404a",
+  "modified": "2026-12-07"
  },
  "/blog/how-long-does-it-take-to-form-a-habit": {
-  "hash": "3d8af584bc3dad24",
-  "modified": "2026-11-15"
+  "hash": "e6e01f7696b2aadd",
+  "modified": "2026-12-07"
  },
  "/blog/how-much-water-should-i-drink-a-day": {
   "hash": "449bcecdc1505da3",
@@ -132,12 +132,12 @@
   "modified": "2026-11-24"
  },
  "/habit-tracker": {
-  "hash": "d1f79466ce64a76f",
-  "modified": "2026-11-30"
+  "hash": "9f30422dc177e211",
+  "modified": "2026-12-07"
  },
  "/habit-tracker-template": {
-  "hash": "e57992deee739c3c",
-  "modified": "2026-11-30"
+  "hash": "bef10f7819fa9070",
+  "modified": "2026-12-07"
  },
  "/habitify-alternative": {
   "hash": "6f54086f228d2910",
@@ -188,7 +188,7 @@
   "modified": "2026-11-21"
  },
  "/water-reminder": {
-  "hash": "6b4b4a4f3d55e424",
-  "modified": "2026-11-15"
+  "hash": "1205e61c703cb421",
+  "modified": "2026-12-07"
  }
 }

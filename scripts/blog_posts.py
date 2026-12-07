@@ -218,7 +218,7 @@ dict(slug='how-long-does-it-take-to-form-a-habit', nav='How long to form a habit
   lead='You have probably heard that it takes 21 days to form a habit. The best-known study on the question found something different, and the details are more encouraging than the myth.',
   short='In a 2010 study at University College London, new daily habits took a <b>median of 66 days</b> to become automatic, ranging from <b>18 to 254 days</b> depending on the person and the habit. Missing a single day did not meaningfully set people back.',
   date='2026-11-13', hubs=['habit-tracker', 'water-reminder'],
-  related=[('Habit tracker', '/habit-tracker'), ('Free habit tracker Excel template', '/habit-tracker-template'), ('Habit tracker app vs Excel', '/blog/habit-tracker-app-vs-excel')],
+  related=[('Habit tracker', '/habit-tracker'), ('Free habit tracker Excel template', '/habit-tracker-template'), ('Paper, spreadsheet or app?', '/habit-tracker-template#choose')],
   sources=[('Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W. and Wardle, J. (2010), “How are habits formed: Modelling habit formation in the real world”, European Journal of Social Psychology, 40(6)', 'https://doi.org/10.1002/ejsp.674')],
   body='''
 <section><h2 id="study">What the research found</h2>
@@ -387,7 +387,7 @@ dict(slug='protein-intake-indian-diet', nav='Protein on an Indian diet', kicker=
 <h3>Do I need protein powder?</h3><p>Not usually. Most people can meet their target from food. Powder is a convenience if you train hard and struggle to eat enough.</p>
 <h3>Is too much protein harmful?</h3><p>For healthy adults, intakes up to about 1.6–2 g per kg are commonly used by athletes. People with kidney disease should not raise protein without medical advice.</p></section>
 '''),
-dict(slug='habit-tracker-app-vs-excel', nav='Habit app vs Excel vs paper', kicker='Habits',
+dict(slug='habit-tracker-app-vs-excel', nav='Habit app vs Excel vs paper', kicker='Habits', canonical='/habit-tracker-template',
   title='Habit Tracker App vs Excel Sheet vs Paper | Self Streak',
   desc='Should you track habits in an app, an Excel or Google Sheets template, or a paper journal? What each does well, where each fails, and how to choose.',
   h1='Habit tracker app vs Excel sheet vs paper: which actually works?',

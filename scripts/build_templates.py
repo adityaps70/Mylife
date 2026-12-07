@@ -61,21 +61,37 @@ def habit_template():
 <li><b>Google Sheets:</b> open sheets.google.com, then File → Import → Upload, and pick the file. It keeps the formulas and colours.</li>
 <li><b>On your phone:</b> it works in the Google Sheets or Excel app, but typing into small cells every day is fiddly. That’s the main reason people move to an app.</li>
 <li>Start with 2 or 3 habits. Add more once those are automatic.</li></ol></section>
-<section><h2>Spreadsheet or app: which should you use?</h2>
-<div class="tw"><table class="cmp"><thead><tr><th></th><th>Excel / Sheets template</th><th>Self Streak app</th></tr></thead><tbody>
-<tr><td>Price</td><td>Free</td><td>Free plan for habits and streaks; Plus ₹199/month for reminders and AI</td></tr>
-<tr><td>Reminders</td><td>None. You have to remember to open it</td><td>A notification at each habit’s own time, skipped once it’s done</td></tr>
-<tr><td>Ticking a habit</td><td>Open the file, find the row and the date, pick ✓</td><td>One tap, or say “did gym and read”</td></tr>
-<tr><td>Streaks and stats</td><td>Best streak and % per month</td><td>Live streak, heatmap, weekly and monthly view</td></tr>
-<tr><td>Weekly or monthly habits</td><td>Daily only</td><td>Daily, weekly, monthly, quarterly or yearly</td></tr>
-<tr><td>Money and health</td><td>Separate sheets</td><td>Budget, bills, water and protein in the same app</td></tr>
-<tr><td>Your data</td><td>A file you own completely</td><td>Synced to your account; export or delete from Settings</td></tr></tbody></table></div>
-<p>If you like planning on a laptop and reviewing once a week, the spreadsheet is enough. If you’ve tried trackers before and stopped after a week, it’s usually because nothing reminded you. That’s the gap an app fills. Read more in <a href="/blog/habit-tracker-app-vs-excel">habit tracker app vs Excel sheet vs paper</a> and <a href="/blog/how-long-does-it-take-to-form-a-habit">how long it takes to form a habit</a>.</p></section>'''
+<section id="choose"><h2>Paper, spreadsheet or app: which should you use?</h2>
+<p>Use the <b>printable PDF</b> if you track two or three habits at home and like ticking a box with a pen. Use the <b>Excel or Google Sheets template</b> if you want a free file you own and you review on a laptop. Use an <b>app</b> if you have quit trackers before because you forgot: a reminder at the right time and one-tap logging are what paper and spreadsheets can’t do.</p>
+<div class="tw"><table class="cmp"><thead><tr><th></th><th>Printable PDF (paper)</th><th>Excel / Sheets template</th><th>Self Streak app</th></tr></thead><tbody>
+<tr><td>Price</td><td>Free, plus printing</td><td>Free</td><td>Free plan for habits and streaks; Plus ₹199/month for reminders and AI</td></tr>
+<tr><td>Reminders</td><td>None, but it’s visible if you stick it on the fridge or desk</td><td>None. You have to remember to open it</td><td>A notification at each habit’s own time, skipped once it’s done</td></tr>
+<tr><td>Ticking a habit</td><td>Tick a box with a pen</td><td>Open the file, find the row and the date, pick ✓</td><td>One tap, or say “did gym and read”</td></tr>
+<tr><td>Streaks and stats</td><td>Count by hand</td><td>Best streak and % per month, by formula</td><td>Live streak, heatmap, weekly and monthly view</td></tr>
+<tr><td>Weekly or monthly habits</td><td>Daily only</td><td>Daily only</td><td>Daily, weekly, monthly, quarterly or yearly</td></tr>
+<tr><td>Away from home</td><td>Only if you carry it</td><td>Yes, but fiddly on a phone</td><td>Yes</td></tr>
+<tr><td>Money and health</td><td>Separate pages</td><td>Separate sheets</td><td>Budget, bills, water and protein in the same app</td></tr>
+<tr><td>Your data</td><td>A sheet of paper you keep</td><td>A file you own completely</td><td>Synced to your account; export or delete from Settings</td></tr></tbody></table></div>
+<h3>Choose in one minute</h3>
+<ol class="list"><li>Have you used a tracker before and stopped? If yes, the problem was remembering. Pick an app with reminders.</li>
+<li>Will you log on your phone most days? If yes, an app. If you’re on a laptop daily anyway, the spreadsheet is fine.</li>
+<li>Tracking only two or three habits at home? Paper is enough and needs no setup.</li>
+<li>Want money, water or protein next to your habits? A spreadsheet can do it with extra tabs; an app like Self Streak does it in one place.</li></ol></section>
+<section id="why-trackers-fail"><h2>Why most habit trackers get abandoned (and how to keep yours going)</h2>
+<p>People rarely stop tracking because the sheet was badly designed. They stop because, on a busy day, nothing put the habit in front of them. One missed day became three, and the tracker started to feel like a record of failure.</p>
+<p>Two findings from habit research show what a tracker has to survive. In a <a href="https://doi.org/10.1002/ejsp.674" rel="noopener" target="_blank">2010 University College London study</a> (Lally and colleagues, European Journal of Social Psychology), new daily habits took a median of 66 days to feel automatic, with a range of 18 to 254 days, and missing a single day did not meaningfully set people back. So plan to fill in about two or three monthly sheets, not one, and don’t restart the page after a blank box. A <a href="https://doi.org/10.1016/S0065-2601(06)38002-1" rel="noopener" target="_blank">meta-analysis of 94 independent tests</a> (Gollwitzer and Sheeran, 2006) found that deciding exactly when and where you will act has a medium-to-large effect on actually doing it.</p>
+<ul class="list"><li><b>Write the cue, not just the habit.</b> In the habit column, put “After morning chai: read 10 pages” instead of “Read”.</li>
+<li><b>Start with two or three rows.</b> The template has room for 12, but add a habit only once the first ones happen without effort.</li>
+<li><b>Use the day score row.</b> If the same weekday keeps scoring low, change that day’s plan instead of blaming yourself.</li>
+<li><b>Never miss twice.</b> One empty box doesn’t undo the habit; two in a row is where most people stop.</li></ul>
+<p>More on the research: <a href="/blog/how-long-does-it-take-to-form-a-habit">how long it takes to form a habit</a>.</p></section>'''
     faq = [('Is this habit tracker template really free?', 'Yes. Download it without signing up or giving an email. Use it, change it and share it for personal use.'),
            ('Does it work in Google Sheets?', 'Yes. In Google Sheets choose File, Import, Upload and pick the file. The formulas, colours and month sheets carry over.'),
            ('How does it count my streak?', 'Each row counts the longest run of consecutive ticked days in that month. An empty box ends the run.'),
            ('Can I use real checkboxes in Google Sheets?', 'Yes. Import the file, select the day boxes and choose Insert → Checkbox. Ticked boxes count as done and unticked ones count as missed.'),
            ('Is there a printable PDF version?', 'Yes. Download the free printable PDF on this page: one A4 landscape page for each month of 2027 with weekday letters and shaded weekends, plus an undated page for any month. Each page has 12 habit rows, a Done column and a day score row.'),
+           ('Is a habit tracker app better than Excel?', 'For most people who have quit a tracker before, yes, because an app reminds you at the right time and logging takes one tap on the phone. Excel or Google Sheets is better if you want a free file you control and you review on a laptop.'),
+           ('How many habits should I track?', 'Start with two or three. Add one more only after the first ones happen without effort. In a 2010 University College London study the median time for a daily habit to feel automatic was 66 days.'),
            ('Can I print the Excel file instead?', 'Yes. Each month fits on one landscape page. Tick boxes by hand and copy the totals in later if you want the counts.')]
     return page('/habit-tracker-template', 'Free Habit Tracker Template 2027: Excel & PDF | Self Streak',
                 'Free habit tracker for Excel and Google Sheets with automatic streaks and %, plus a printable PDF for every month of 2027. No signup needed.',

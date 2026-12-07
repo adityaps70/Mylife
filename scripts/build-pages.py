@@ -366,8 +366,9 @@ ALTERNATES = {'/emi-calculator': {'en-IN': '/emi-calculator', 'hi-IN': '/hi/emi-
 ALTERNATES.update({v['hi-IN']: v for v in list(ALTERNATES.values())})
 NAV_TEXT = {'en-IN': ('Guides', 'Log in', 'Start free trial'), 'hi-IN': ('गाइड', 'लॉग इन', 'फ़्री ट्रायल शुरू करें')}
 
-def shell(path, title, desc, og_title, graph, crumbs, inner, og_type='website', head_extra='', robots='index, follow, max-image-preview:large, max-snippet:-1', lang='en-IN'):
-    url = B + path
+def shell(path, title, desc, og_title, graph, crumbs, inner, og_type='website', head_extra='', robots='index, follow, max-image-preview:large, max-snippet:-1', lang='en-IN', canonical=None):
+    # canonical: path of the page that owns this topic, when this page is a merged duplicate
+    url = B + (canonical or path)
     alt = ALTERNATES.get(path)
     if alt:
         head_extra += ''.join(f'<link rel="alternate" hreflang="{l}" href="{B}{u}">' for l, u in alt.items()) + f'<link rel="alternate" hreflang="x-default" href="{B}{alt["en-IN"]}">\n'
