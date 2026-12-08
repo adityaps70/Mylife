@@ -167,3 +167,12 @@ Next, one per autopilot run, highest value first:
 - [ ] Next daily item: 30-day challenge tracker template or the Notion habit tracker guide (15 Nov list); read the top 5 results first and skip if there's nothing new to add.
 - [ ] Weekly run due 2026-12-12 (competitor sitemap diffs, billing-cycle re-checks); monthly keyword map rebuild due 2026-12-13.
 - [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 30 Nov–7 Dec on 16 visitors.
+
+## Added 2026-12-08
+- [x] ~~Fifth bank page~~ Shipped 2026-12-08 as /credit-card-statement-date/kotak-mahindra-bank. Check it is indexed at the 2026-12-12 weekly run; check "kotak credit card billing cycle" positions around 2026-12-22.
+- [ ] Next daily items, by Search Console data: (a) card-specific billing dates that already get impressions at 40–70: Flipkart Axis (about 15 impressions across 6 queries), BPCL SBI, Axis My Zone, Axis Neo RuPay, SBI Elite. Add a card row or FAQ only where the bank's own page states the date; (b) "how to change billing cycle" queries (about 55 impressions across HDFC, SBI, ICICI and Axis at 22–57): give each bank page's change section numbered steps and put "change" in an H2, from the bank's own FAQ only; (c) more bank pages on the same pattern (IDFC FIRST, IndusInd, RBL, Amex), one per run, each from the bank's MITC.
+- [ ] /blog/credit-card-statement-date-vs-due-date: 426 impressions at 64.4, and "what is statement date credit card" went from 66.8 to 69.3 after the 23 Nov H1 change. At the weekly run, read the top 5 for that query and decide whether the page needs a different format (a short definition page with a dated example and a diagram) or links from outside.
+- [ ] The 30-day challenge tracker and Notion guide stay in the queue but below the items above: no habit-template query has impressions yet.
+- [ ] /walnut-alternative took 67 s on one request during the health check (0.3 s on retries). If it repeats, tell the owner (Worker or asset cold start, not an SEO file).
+- [ ] Weekly run due 2026-12-12 (competitor sitemap diffs, billing-cycle re-checks, /habit-tracker-template re-inspect); monthly keyword map rebuild due 2026-12-13.
+- [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 1–8 Dec on 16 visitors.

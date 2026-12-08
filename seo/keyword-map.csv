@@ -71,7 +71,7 @@ sbi credit card billing cycle,informational,unknown,unknown,/credit-card-stateme
 icici bank credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/icici-bank,live (worked dates + statement rules 2026-12-06),17.4 (8 impr, 7d),2026-12-05
 axis bank credit card statement date,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (worked dates + card dates 2026-12-05),15.5 (14 impr, 28d),2026-12-05
 axis bank credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (worked dates + card dates 2026-12-05),25.8 (12 impr, 28d),2026-12-05
-what is statement date credit card,informational,unknown,unknown,/blog/credit-card-statement-date-vs-due-date,live (H1 retargeted 2026-11-23),66.8 (49 impr, 28d),2026-11-28
+what is statement date credit card,informational,unknown,unknown,/blog/credit-card-statement-date-vs-due-date,live (H1 retargeted 2026-11-23),69.3 (87 impr; 28d),2026-12-08
 net worth calculator india,transactional,unknown,unknown,/net-worth-calculator,live,77.7 page-level (25 impr 28d; indexed per URL Inspection),2026-11-28
 net worth calculator in rupees,transactional,unknown,unknown,/net-worth-calculator,live (secondary),new 2026-11-24,2026-11-24
 education loan emi calculator with moratorium,transactional,unknown,unknown,/emi-calculator/education-loan,live,new 2026-11-22,2026-11-22
@@ -95,3 +95,6 @@ hdfc credit card due date grace period,informational,unknown,unknown,/credit-car
 axis credit card billing cycle change,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (change section + fixed-date cards 2026-12-05),9.2 (6 impr, 28d),2026-12-05
 axis bank credit card bill generation date,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (worked dates 2026-12-05),63.6 (7 impr, 28d),2026-12-05
 axis bank flipkart credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (fixed-date card table 2026-12-05),47.7 (3 impr, 28d),2026-12-05
+kotak credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/kotak-mahindra-bank,live (new 2026-12-08),not indexed (indexing requested),2026-12-08
+kotak credit card statement date,informational,unknown,unknown,/credit-card-statement-date/kotak-mahindra-bank,live (secondary),new 2026-12-08,2026-12-08
+kotak credit card billing cycle change,informational,unknown,unknown,/credit-card-statement-date/kotak-mahindra-bank,live (secondary),new 2026-12-08,2026-12-08
