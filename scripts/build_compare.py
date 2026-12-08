@@ -355,6 +355,23 @@ dict(slug='axis-bank', name='Axis Bank', title_name='Axis Bank Credit Card', h1_
              ('Can I change the billing cycle on a Flipkart Axis Bank or Ace credit card?', 'Axis Bank’s support page lists Flipkart Axis Bank, Ace, Miles & More, Freecharge Plus and Signature cards as having a fixed billing cycle, so the date may not be changeable on these cards. Ask Axis Phone Banking to confirm for your card.')],
   sources=[('Axis Bank credit card Most Important Terms and Conditions (dated 18 Nov 2026)', 'https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf'),
            ('Axis Bank support: What are the possible billing cycle dates for my credit card', 'https://application.axis.bank.in/webforms/axis-support/sub-issues/Cards-Credit-statement-7.aspx')]),
+dict(slug='kotak-mahindra-bank', name='Kotak Mahindra Bank', title_name='Kotak Credit Card', h1_name='Kotak credit card', free='18 to 48 days or 21 to 51 days, depending on your payment due date', as_of='8 December 2026',
+  facts=['Kotak Mahindra Bank’s MITC says the payment due date can be between 18 and 21 days after the statement date, so the interest-free period runs from 18 to 48 days or from 21 to 51 days, depending on your due date. It does not apply if the total amount due on the previous statement was not paid in full.',
+         'In the MITC’s example, a statement for 11 April to 10 May is due on 28 May: a purchase on 12 April gets 47 interest-free days and one on 2 May gets 27 days. In another example in the MITC, a statement dated 20 June is due on 11 July.',
+         'Kotak’s help centre lists six statement dates (the 5th, 10th, 15th, 20th, 22nd and 25th of the month) with a tentative payment due date for each. They are in the table below.',
+         'Kotak sends a statement for each billing period by email, post or both. If the total amount due is zero or less it comes by email only, and Kotak NRI credit cards and UPI RuPay virtual credit cards get email statements only. Not receiving a statement does not move the due date.',
+         'A grace period of 3 days from the payment due date is allowed, during which the payment is not treated as overdue. The MITC says this is meant for payment processing time, and you must still clear your dues by the due date on the statement. If the minimum amount due is still unpaid after the grace period, the overdue is reported to the credit information companies.',
+         'To change your billing cycle, Kotak’s help centre says to call its customer care or write to its customer support email. The request is subject to the bank’s approval, and Kotak recommends clearing your total outstanding balance before you ask.',
+         'If the total amount due is not paid in full by the due date, interest is charged on it and on new transactions from the transaction date until the dues are cleared. Interest is also charged if the full payment arrives after the due date but before the next statement date.',
+         'Cash withdrawals carry interest from the transaction date on most Kotak cards. The MITC names Solitaire, Kotak Private, Gold Fortune and Dream Different as cards with an interest-free period on cash advances.'],
+  listed=[('5th', '23rd of the same month', '5 Jan', '23 Jan'), ('10th', '25th of the same month', '10 Jan', '25 Jan'), ('15th', '3rd of the next month', '15 Jan', '3 Feb'),
+          ('20th', '8th of the next month', '20 Jan', '8 Feb'), ('22nd', '10th of the next month', '22 Jan', '10 Feb'), ('25th', '12th of the next month', '25 Jan', '12 Feb')],
+  listed_note='Kotak marks these due dates as tentative. Its MITC puts the due date 18 to 21 days after the statement date, and the MITC’s own example of a statement on 10 May shows a due date of 28 May, not the 25th. The date printed on your statement is the one that counts.',
+  extra_faq=[('What are the Kotak credit card billing dates?', 'Kotak’s help centre lists six statement dates with tentative due dates: 5th (due 23rd of the same month), 10th (due 25th), 15th (due 3rd of the next month), 20th (due 8th), 22nd (due 10th) and 25th (due 12th). Your statement shows your exact dates.'),
+             ('How many days after the statement date is the Kotak credit card due date?', 'Between 18 and 21 days, according to Kotak Mahindra Bank’s MITC. In its examples a statement closing on 10 May is due on 28 May (18 days) and a statement dated 20 June is due on 11 July (21 days). A 3-day grace period follows the due date.')],
+  sources=[('Kotak Mahindra Bank credit card Most Important Terms & Conditions and Cardholder Agreement (retail cards, read 8 Dec 2026)', 'https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf'),
+           ('Kotak help centre: available billing cycle dates and their corresponding payment due dates', 'https://www.kotak.bank.in/en/help-center/credit-card/credit-card-bill-cycle/what-are-the-available-billing-cycle-dates-and-their-corresponding-payment-due-dates.html'),
+           ('Kotak help centre: how to change the billing cycle of my credit card', 'https://www.kotak.bank.in/en/help-center/credit-card/credit-card-bill-cycle/can-i-change-my-credit-card-billing-cycle.html')]),
 ]
 
 import datetime as _dt
@@ -392,6 +409,17 @@ def _examples_html(k):
 <div class="tw"><table class="cmp"><thead><tr><th>Card type</th><th>Statement date</th><th>Payment due date</th><th>Days after statement</th><th>Grace date</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="note">From {n}’s MITC. *Grace date worked out as due date + 3 days, per the MITC’s 3 grace days. The dates on your own statement win.</p></section>
 '''
+def _listed_html(k):
+    """For banks that publish their statement dates with a due date for each: show the pairs exactly as listed."""
+    ls = k.get('listed')
+    if not ls: return ''
+    n = html.escape(k['name'])
+    rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c} → {d}</td></tr>' for a, b, c, d in ls)
+    return f'''<section id="dates"><h2>{n} statement dates and due dates</h2>
+<p>{n} publishes its statement dates with the payment due date that goes with each. The last column shows the same pair for a January 2027 statement.</p>
+<div class="tw"><table class="cmp"><thead><tr><th>Statement date</th><th>Payment due date (tentative)</th><th>Example: statement → due</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">{html.escape(k.get('listed_note', 'The dates on your own statement win.'))}</p></section>
+'''
 def _how_html(k):
     if not k.get('how'): return ''
     n = html.escape(k['name'])
@@ -422,7 +450,7 @@ def bank_page(k):
 <p class="upd">Checked against {html.escape(n)}’s published terms on {asof}. Terms differ by card; your card’s MITC wins. Updated {bp.UPDATED}.</p></div></header>
 <main class="wrap">
 <section><h2>What {html.escape(n)}’s terms say</h2><ul class="list">{"".join(f"<li>{html.escape(f)}</li>" for f in k["facts"])}</ul></section>
-{_due_table(k)}{_examples_html(k)}{_how_html(k)}<section><h2>How to change your {html.escape(n)} billing cycle</h2><p>{html.escape(change)}</p>{f"<p>{html.escape(k['change_note'])}</p>" if k.get('change_note') else ''}
+{_due_table(k)}{_examples_html(k)}{_listed_html(k)}{_how_html(k)}<section><h2>How to change your {html.escape(n)} billing cycle</h2><p>{html.escape(change)}</p>{f"<p>{html.escape(k['change_note'])}</p>" if k.get('change_note') else ''}
 <p>RBI’s credit card rules require every card issuer to give cardholders at least a one-time option to change the billing cycle to suit them. Choose a statement date whose due date falls a few days after your salary arrives, so the money is in your account when the bill is due.</p></section>
 <section><h2>What this means for you</h2><ul class="list"><li>Make big planned purchases just after your statement date to get the longest time to pay.</li>
 <li>Pay a few working days before the due date, so the money reaches the card account in time.</li>
