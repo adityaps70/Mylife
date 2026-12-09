@@ -16,8 +16,8 @@
   "modified": "2026-11-23"
  },
  "/blog/credit-card-statement-date-vs-due-date": {
-  "hash": "2681c1f5369c9571",
-  "modified": "2026-12-08"
+  "hash": "c0117471ba02fb2a",
+  "modified": "2026-12-09"
  },
  "/blog/debt-avalanche-vs-snowball": {
   "hash": "7d604a48b2f5ce5f",
@@ -56,32 +56,36 @@
   "modified": "2026-11-21"
  },
  "/credit-card-bill-reminder": {
-  "hash": "90e36e618f4213cc",
-  "modified": "2026-12-08"
+  "hash": "53e2772d322e3e91",
+  "modified": "2026-12-09"
  },
  "/credit-card-interest-calculator": {
   "hash": "d1a40255fea8d6e6",
   "modified": "2026-11-19"
  },
  "/credit-card-statement-date/axis-bank": {
-  "hash": "3ddf6aae610c8e78",
-  "modified": "2026-12-08"
+  "hash": "2a005d0ceba02999",
+  "modified": "2026-12-09"
  },
  "/credit-card-statement-date/hdfc-bank": {
-  "hash": "bb8b0afc023789bd",
-  "modified": "2026-12-08"
+  "hash": "4816eb873bcc87e6",
+  "modified": "2026-12-09"
  },
  "/credit-card-statement-date/icici-bank": {
-  "hash": "100f5da18bafd2f5",
-  "modified": "2026-12-08"
+  "hash": "1401402299daed05",
+  "modified": "2026-12-09"
+ },
+ "/credit-card-statement-date/idfc-first-bank": {
+  "hash": "2f9bb8e0c5b187dd",
+  "modified": "2026-12-09"
  },
  "/credit-card-statement-date/kotak-mahindra-bank": {
-  "hash": "d7bba1f15a03d509",
-  "modified": "2026-12-08"
+  "hash": "02aa834e3161174f",
+  "modified": "2026-12-09"
  },
  "/credit-card-statement-date/sbi-card": {
-  "hash": "467a826a7c4b2851",
-  "modified": "2026-12-08"
+  "hash": "220761d4ce0486e1",
+  "modified": "2026-12-09"
  },
  "/credit-card-tracker-template": {
   "hash": "f62fca8f010bd374",

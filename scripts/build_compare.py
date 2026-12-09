@@ -372,6 +372,19 @@ dict(slug='kotak-mahindra-bank', name='Kotak Mahindra Bank', title_name='Kotak C
   sources=[('Kotak Mahindra Bank credit card Most Important Terms & Conditions and Cardholder Agreement (retail cards, read 8 Dec 2026)', 'https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf'),
            ('Kotak help centre: available billing cycle dates and their corresponding payment due dates', 'https://www.kotak.bank.in/en/help-center/credit-card/credit-card-bill-cycle/what-are-the-available-billing-cycle-dates-and-their-corresponding-payment-due-dates.html'),
            ('Kotak help centre: how to change the billing cycle of my credit card', 'https://www.kotak.bank.in/en/help-center/credit-card/credit-card-bill-cycle/can-i-change-my-credit-card-billing-cycle.html')]),
+dict(slug='idfc-first-bank', name='IDFC FIRST Bank', title_name='IDFC Credit Card', h1_name='IDFC FIRST credit card', free='up to 45 days, depending on the purchase date and your statement date', as_of='9 December 2026',
+  facts=['IDFC FIRST Bank’s MITC says the interest-free period on purchases does not exceed 45 days and depends on the date of the purchase and the statement date. It does not apply if the previous month’s statement was not paid in full by the due date.',
+         'The payment due date can be 15 to 20 days after the statement date. The MITC says the gap depends on your repayment history and is set at the bank’s discretion.',
+         'In the MITC’s example, a statement for 25 October to 24 November is due on 9 December, 15 days after the statement date. A purchase on 2 November gets 37 interest-free days and one on 25 October gets 45 days.',
+         'A grace period of 3 days from the payment due date is allowed, where payments are not overdue. The MITC says this is for payment processing time and you must still pay by the due date on your statement. If you miss the grace period too, late charges, interest and the days past due reported to credit bureaus are counted from the original due date.',
+         'IDFC FIRST Bank sends statements by post, email, SMS or WhatsApp, and they are also in net banking and the mobile app. You may not get a statement for a month with no transactions and a balance under ₹100. Not receiving a statement does not move the due date.',
+         'IDFC FIRST Bank says you can change your credit card billing cycle once after the card is issued, through the IDFC FIRST Bank mobile app, and it cannot be changed again for the next 365 days.',
+         'If the total amount due is not paid by the due date, interest is charged on it from each transaction date until it is paid in full, and on new purchases, cash withdrawals and billed EMIs from their transaction dates.',
+         'On the FIRST SWYP card there is no revolving credit: the MITC says you must pay the total amount due by the due date or convert eligible dues into EMIs before it. Its example: a statement dated 17 October is due on 1 November.'],
+  extra_faq=[('How many days after the statement date is the IDFC FIRST credit card due date?', 'Between 15 and 20 days, according to IDFC FIRST Bank’s MITC, depending on your repayment history. In its example a statement closing on 24 November is due on 9 December (15 days). A 3-day grace period follows the due date.'),
+             ('How often can I change my IDFC FIRST credit card billing cycle?', 'Once after the card is issued, and not again for the next 365 days, according to IDFC FIRST Bank. You make the request in the IDFC FIRST Bank mobile app.')],
+  sources=[('IDFC FIRST Bank credit cards Most Important Terms and Conditions (MITC), read 9 Dec 2026', 'https://www.idfcfirst.bank.in/MITC.pdf'),
+           ('IDFC FIRST Bank: Credit card billing cycle – meaning, due date, minimum payment', 'https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/what-is-credit-card-billing-cycle-how-does-it-work')]),
 ]
 
 import datetime as _dt
@@ -436,7 +449,8 @@ def bank_page(k):
     grace = next((f for f in k['facts'] if 'grace' in f), None)
     desc = f'{n} credit card billing cycle explained from its official terms: interest-free period of {k["free"].split(",")[0]}, when the bill is due, grace days and changing the date.'
     if len(desc) > 160: desc = f'{n} credit card billing cycle from its official terms: interest-free period, when the bill is due, grace days and how to change the date.'
-    faq = [(f'What is the interest-free period on a {n} credit card?', f'{k["free"][0].upper() + k["free"][1:]}, according to {n}’s own terms, as long as you pay the full previous bill and don’t withdraw cash.'),
+    art = 'an' if n[0] in 'AEIOU' else 'a'
+    faq = [(f'What is the interest-free period on {art} {n} credit card?', f'{k["free"][0].upper() + k["free"][1:]}, according to {n}’s own terms, as long as you pay the full previous bill and don’t withdraw cash.'),
            (f'When is my {n} credit card bill generated?', f'On your statement date (also called the billing date or bill generation date), once a month. The bill covers every transaction since the previous statement date. It is printed on each {n} statement, and the payment due date comes after it.'),
            (f'Can I change my {n} credit card billing cycle?', change),
            *([(f'Is there a grace period after the {n} credit card due date?', grace)] if grace else []),
