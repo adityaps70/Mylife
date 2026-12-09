@@ -176,3 +176,9 @@ Next, one per autopilot run, highest value first:
 - [ ] /walnut-alternative took 67 s on one request during the health check (0.3 s on retries). If it repeats, tell the owner (Worker or asset cold start, not an SEO file).
 - [ ] Weekly run due 2026-12-12 (competitor sitemap diffs, billing-cycle re-checks, /habit-tracker-template re-inspect); monthly keyword map rebuild due 2026-12-13.
 - [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 1–8 Dec on 16 visitors.
+
+## Added 2026-12-09
+- [x] ~~IDFC FIRST billing cycle page~~ Shipped 2026-12-09. Check it is indexed at the 2026-12-12 weekly run; check "idfc credit card billing cycle" positions around 2026-12-23. If IDFC publishes the 20th-of-month statement date for Millennia/Wealth/SWYP on its own site, add it with that source.
+- [ ] Next daily items: (c) next bank page on the same pattern: IndusInd, then RBL, then Amex, one per run, each from the bank's own MITC; (a) card-specific billing dates with impressions (Flipkart Axis, BPCL SBI, Axis My Zone, Axis Neo RuPay, SBI Elite) only where the bank's page states them; (b) numbered change steps only where a bank FAQ gives steps (every bank page already has a "How to change" H2).
+- [ ] Weekly run due 2026-12-12 (competitor sitemap diffs, billing-cycle re-checks, /habit-tracker-template re-inspect); monthly keyword map rebuild due 2026-12-13.
+- [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 2–9 Dec on 15 visitors.

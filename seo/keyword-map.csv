@@ -95,6 +95,9 @@ hdfc credit card due date grace period,informational,unknown,unknown,/credit-car
 axis credit card billing cycle change,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (change section + fixed-date cards 2026-12-05),9.2 (6 impr, 28d),2026-12-05
 axis bank credit card bill generation date,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (worked dates 2026-12-05),63.6 (7 impr, 28d),2026-12-05
 axis bank flipkart credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/axis-bank,live (fixed-date card table 2026-12-05),47.7 (3 impr, 28d),2026-12-05
-kotak credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/kotak-mahindra-bank,live (new 2026-12-08),not indexed (indexing requested),2026-12-08
+kotak credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/kotak-mahindra-bank,live (new 2026-12-08),indexed (URL Inspection 2026-12-09),2026-12-09
 kotak credit card statement date,informational,unknown,unknown,/credit-card-statement-date/kotak-mahindra-bank,live (secondary),new 2026-12-08,2026-12-08
 kotak credit card billing cycle change,informational,unknown,unknown,/credit-card-statement-date/kotak-mahindra-bank,live (secondary),new 2026-12-08,2026-12-08
+idfc credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/idfc-first-bank,live (new 2026-12-09),not indexed (indexing requested),2026-12-09
+idfc first credit card statement date,informational,unknown,unknown,/credit-card-statement-date/idfc-first-bank,live (secondary),new 2026-12-09,2026-12-09
+idfc credit card billing cycle change,informational,unknown,unknown,/credit-card-statement-date/idfc-first-bank,live (secondary),new 2026-12-09,2026-12-09
