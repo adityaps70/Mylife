@@ -39,6 +39,7 @@ Self Streak runs on the web at https://selfstreak.com/app, with iPhone and Andro
 - [Axis Bank credit card billing cycle and due date](https://selfstreak.com/credit-card-statement-date/axis-bank): billing cycle, interest-free period and grace days from Axis Bank’s own terms.
 - [Kotak Mahindra Bank credit card billing cycle and due date](https://selfstreak.com/credit-card-statement-date/kotak-mahindra-bank): billing cycle, interest-free period and grace days from Kotak Mahindra Bank’s own terms.
 - [IDFC FIRST Bank credit card billing cycle and due date](https://selfstreak.com/credit-card-statement-date/idfc-first-bank): billing cycle, interest-free period and grace days from IDFC FIRST Bank’s own terms.
+- [RBL Bank credit card billing cycle and due date](https://selfstreak.com/credit-card-statement-date/rbl-bank): billing cycle, interest-free period and grace days from RBL Bank’s own terms.
 
 ## Comparisons
 - [Self Streak vs CRED](https://selfstreak.com/cred-alternative): Self Streak vs CRED: CRED pays card bills and gives rewards; Self Streak tracks each card’s billing cycle, EMIs, budgets and habits. Which one fits you.

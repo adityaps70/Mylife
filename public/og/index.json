@@ -75,6 +75,10 @@
   "Credit cards",
   "Kotak credit card billing cycle, statement date and due date"
  ],
+ "credit-card-statement-date-rbl-bank": [
+  "Credit cards",
+  "RBL Bank credit card billing cycle, statement date and due date"
+ ],
  "credit-card-statement-date-sbi-card": [
   "Credit cards",
   "SBI credit card billing cycle, statement date and due date"
