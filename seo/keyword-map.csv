@@ -101,3 +101,6 @@ kotak credit card billing cycle change,informational,unknown,unknown,/credit-car
 idfc credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/idfc-first-bank,live (new 2026-12-09),not indexed (indexing requested),2026-12-09
 idfc first credit card statement date,informational,unknown,unknown,/credit-card-statement-date/idfc-first-bank,live (secondary),new 2026-12-09,2026-12-09
 idfc credit card billing cycle change,informational,unknown,unknown,/credit-card-statement-date/idfc-first-bank,live (secondary),new 2026-12-09,2026-12-09
+rbl credit card billing cycle,informational,unknown,unknown,/credit-card-statement-date/rbl-bank,live (new 2026-12-10),not verified (Search Console not checked),2026-12-10
+rbl credit card statement date,informational,unknown,unknown,/credit-card-statement-date/rbl-bank,live (secondary),new 2026-12-10,2026-12-10
+rbl credit card due date,informational,unknown,unknown,/credit-card-statement-date/rbl-bank,live (secondary),new 2026-12-10,2026-12-10

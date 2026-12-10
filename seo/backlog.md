@@ -182,3 +182,11 @@ Next, one per autopilot run, highest value first:
 - [ ] Next daily items: (c) next bank page on the same pattern: IndusInd, then RBL, then Amex, one per run, each from the bank's own MITC; (a) card-specific billing dates with impressions (Flipkart Axis, BPCL SBI, Axis My Zone, Axis Neo RuPay, SBI Elite) only where the bank's page states them; (b) numbered change steps only where a bank FAQ gives steps (every bank page already has a "How to change" H2).
 - [ ] Weekly run due 2026-12-12 (competitor sitemap diffs, billing-cycle re-checks, /habit-tracker-template re-inspect); monthly keyword map rebuild due 2026-12-13.
 - [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 2–9 Dec on 15 visitors.
+
+## Added 2026-12-10
+- [x] ~~RBL Bank billing cycle page~~ Shipped 2026-12-10. Request indexing at the next run that can reach Search Console; check "rbl credit card billing cycle" positions around 2026-12-24.
+- [ ] **Owner: pick the Chrome browser for the autopilot.** Two browsers are connected to Claude in Chrome ("adityas MacBook Air" and "Browser 2"), so unattended runs can't open Search Console. Disconnect the one you don't use, or select the right one once in an interactive session. Until then, Search Console indexing requests and query data are skipped.
+- [ ] Next daily item: IndusInd billing cycle page (indusind.com was unreachable from this Mac on 10 Dec; retry), then Amex; then card-specific billing dates with impressions (Flipkart Axis, BPCL SBI, Axis My Zone, Axis Neo RuPay, SBI Elite) only where the bank states them.
+- [ ] 22 of 44 views in 3–10 Dec came from the Netherlands on desktop, probably a bot or uptime monitor. If it continues, ask the owner whether the report should filter it out (scripts/weekly-report.mjs is a script, not app code, but changing what is counted is the owner's call).
+- [ ] Weekly run due 2026-12-12 (competitor sitemap diffs, billing-cycle re-checks, /habit-tracker-template re-inspect, IDFC and RBL indexing); monthly keyword map rebuild due 2026-12-13.
+- [ ] Owner (unchanged): APK download 404; analytics missing; 0 sign-ups in 3–10 Dec on 19 visitors.
